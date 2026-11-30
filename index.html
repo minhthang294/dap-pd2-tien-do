@@ -85,7 +85,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 0 30px}
       <p class="d">Số cọc thiết kế đã làm xong mỗi bước. Cọc ở bước sau được tính là đã qua các bước trước.</p>
       <div class="steps" id="steps"></div></div>
     <div class="card"><h2>Tiến độ cọc thiết kế theo nhóm</h2>
-      <p class="d">Mỗi thanh là toàn bộ cọc của một nhóm, chia theo bước hiện tại.</p>
+      <p class="d">Mỗi thanh là toàn bộ cọc của một nhóm, chia theo bước hiện tại của từng cọc (mỗi cọc chỉ nằm ở một ô). Số cọc đã đổ vữa = ô tím + ô xanh lá.</p>
       <div class="legend" id="legend"></div>
       <div class="stack" id="stack"></div></div>
   </div>
@@ -198,7 +198,7 @@ const S = document.getElementById('steps');
 
 {const P=document.getElementById('psteps'), m=psc.length;
 [['Đã đục bê tông om vỡ',1,'#f59e0b'],['Đã tẩy gỉ, epoxy, cát nhám',3,'#3b82f6'],['Bọc vỏ, đổ vữa',4,'#8b5cf6'],['Trám vá cổ cọc',5,'#16a34a']].forEach(([l,k,c])=>{const v=psc.filter(r=>r.buoc>=k).length;P.append(el('div',{class:'row'},el('span',{},l),el('div',{class:'track'},el('i',{style:`width:${m?v/m*100:0}%;background:${c}`})),el('span',{class:'num'},`${v}/${m}`)));});}
-const LEG=[[5,'Trám vá xong'],[4,'Bọc vỏ, đổ vữa'],[3,'Tẩy gỉ, epoxy, cát nhám'],[1,'Mới đục'],[0,'Chưa thi công']];
+const LEG=[[5,'Đã đổ vữa, trám vá xong'],[4,'Đã đổ vữa, chờ trám vá'],[3,'Đã epoxy, cát nhám (chờ bọc vỏ)'],[1,'Mới đục'],[0,'Chưa thi công']];
 ['legend','legend2'].forEach(id=>{const L=document.getElementById(id);LEG.forEach(([s,l])=>L.append(el('span',{},el('i',{class:'sw',style:`background:${COL[s]}`}),l)));});
 const SK=document.getElementById('stack');
 ['Nhóm I','Nhóm II','Nhóm III'].forEach(g=>{
