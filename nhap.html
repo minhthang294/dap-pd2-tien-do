@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nhập tiến độ – DAP PD2</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--brand:#0f4c81;--warnbg:#fef3c7;--warn:#92400e;--errbg:#fee2e2;--err:#991b1b;--okbg:#dcfce7;--ok:#166534}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.45;max-width:100%;overflow-wrap:break-word;overflow-wrap:anywhere}
+.wrap{max-width:760px;width:100%;margin:0 auto;padding:0 14px}
+.hero{background:linear-gradient(135deg,#0f4c81,#1f7a8c);color:#fff;padding:16px 0 20px}
+.hero a{color:#dbeafe;font-size:15px;text-decoration:none}
+.hero h1{margin:8px 0 2px;font-size:25px}
+#projectName{margin:0;opacity:.92;font-size:15px}
+main{padding:16px 0 36px}
+.card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:14px;box-shadow:0 2px 8px rgba(15,76,129,.08)}
+.field{display:block;margin-bottom:12px}
+.field>span{display:block;font-size:15px;font-weight:600;margin-bottom:5px}
+input:not([type=checkbox]),textarea{width:100%;min-width:0;max-width:100%;font:inherit;font-size:18px;padding:11px 12px;border:1.5px solid #cbd5e1;border-radius:10px;background:#fff;color:inherit}
+textarea{min-height:110px;resize:vertical}
+input:not([type=checkbox]):focus,textarea:focus{outline:2px solid #93c5fd;border-color:#3b82f6}
+.hint{font-size:14px;color:var(--mut);margin:7px 0 0}
+.hint b{color:#334155}
+.small{font-size:13.5px;color:var(--mut)}
+.hidden{display:none!important}
+.err,.warnbox,.unkbox{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14.5px}
+.err{background:var(--errbg);color:var(--err)}
+.warnbox{background:var(--warnbg);color:var(--warn)}
+.warnbox ul{margin:5px 0 0;padding-left:20px}
+.group{min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px}
+.group-head{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.group-head>div{min-width:0}
+.group-title{font-weight:700;font-size:17px}
+.seg{display:flex;flex-wrap:wrap;max-width:100%;min-width:0;background:#eef2f7;border-radius:10px;padding:3px;gap:3px}
+.seg button{border:0;background:transparent;padding:7px 11px;border-radius:8px;font:inherit;font-size:15px;font-weight:600;color:#475569;min-height:40px;white-space:normal;min-width:0;cursor:pointer}
+.seg button.on{background:var(--brand);color:#fff}
+.nt{display:inline-block;max-width:100%;min-width:0;background:#ede9fe;color:#5b21b6;border-radius:999px;padding:5px 10px;font-size:14px;font-weight:700;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px;min-width:0}
+.chip{max-width:100%;border:1.5px solid #93c5fd;background:#eff6ff;color:#1e3a8a;border-radius:999px;padding:7px 11px;font:inherit;font-size:16px;font-weight:600;min-height:40px;white-space:normal;cursor:pointer}
+.chip:active{transform:scale(.97)}
+.chip.unknown{background:#fff7ed;border-color:#fb923c;color:#9a3412}
+.chip.unconfirmed{opacity:.65;border-style:dashed}
+.restore{border:0;background:none;color:var(--brand);font:inherit;font-size:14px;padding:6px 0;text-decoration:underline;cursor:pointer}
+.warnline{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:6px 9px;margin-top:8px;font-size:14px}
+.unkbox{background:#fff7ed;color:#9a3412;border:1px solid #fdba74}
+.unkbox label{display:flex;gap:8px;align-items:flex-start;margin-top:8px;font-size:15px;min-width:0}
+.unkbox input{width:22px;height:22px;flex:0 0 auto;margin-top:2px}
+.status{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:15px;font-weight:600}
+.status.ok{background:var(--okbg);color:var(--ok)}
+.status.warn{background:var(--warnbg);color:var(--warn)}
+.status.err{background:var(--errbg);color:var(--err)}
+.savebar{position:sticky;bottom:0;z-index:5;background:rgba(244,246,251,.97);padding:10px 0;display:flex;gap:10px;align-items:center;min-width:0}
+.save{flex:1;min-width:0;min-height:58px;border:0;border-radius:14px;background:var(--brand);color:#fff;font:inherit;font-size:20px;font-weight:700;white-space:normal;box-shadow:0 4px 14px rgba(15,76,129,.28);cursor:pointer}
+.save:disabled{background:#94a3b8;box-shadow:none}
+.queue{font-size:13.5px;font-weight:700;color:var(--warn);max-width:110px;min-width:0;overflow-wrap:anywhere}
+.recent-item{display:flex;gap:10px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0;min-width:0}
+.recent-item>div{min-width:0}
+.recent-item:last-child{border-bottom:0}
+.undo{flex:0 0 auto;border:1.5px solid #fecaca;background:#fff;color:#b91c1c;border-radius:9px;padding:8px 13px;font:inherit;font-size:15px;font-weight:600;min-height:40px;cursor:pointer}
+.undo:disabled{opacity:.5}
+h2{font-size:18px;margin:0 0 4px;color:var(--brand)}
+footer{padding:0 0 28px;text-align:center;font-size:14px}
+footer a{color:var(--brand)}
+@media(min-width:640px){.save{flex:0 0 260px;margin-left:auto}.savebar{justify-content:flex-end}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a id="dashLink" href="index.html">← Bảng tiến độ</a>
+    <h1>Nhập tiến độ</h1>
+    <p id="projectName">Đang tải…</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="apiWarn" class="warnbox hidden">
+    Chưa có <b>Link Apps Script</b> trong tab <b>Cấu hình</b>. Cần deploy Apps Script (Web app) rồi dán URL vào ô đó mới lưu được. Xem hướng dẫn trong README.
+  </div>
+  <div id="loadErr" class="err hidden"></div>
+
+  <section class="card">
+    <label class="field"><span>Người nhập</span>
+      <input id="nguoi" autocomplete="name" placeholder="Tên người nhập">
+    </label>
+    <label class="field"><span>Ngày</span>
+      <input id="ngay" type="date">
+    </label>
+    <label class="field"><span>Tin nhập</span>
+      <textarea id="msg" placeholder="Ví dụ: đục I49, 51, 55&#10;bọc vỏ F54 F55, đổ vữa G50&#10;nghiệm thu bọc vỏ NT-31 F54, F55"></textarea>
+    </label>
+    <p class="hint">Viết <b>công tác trước, mã sau</b>. Công tác: đục, lăn keo, bọc vỏ, đổ vữa, trám vá, dán sợi, sơn UV, nghiệm thu.
+      Thêm <b>bắt đầu</b> nếu mới làm; không ghi thì hiểu là <b>xong</b>. Có thể ghi ngày: <b>ngày 28/11 …</b></p>
+    <div id="preview"></div>
+  </section>
+
+  <div id="status" class="status hidden" role="status" aria-live="polite"></div>
+  <div class="savebar">
+    <span id="queueInfo" class="queue hidden"></span>
+    <button id="save" class="save" disabled>Lưu</button>
+  </div>
+
+  <section class="card">
+    <h2>5 lần nhập gần nhất</h2>
+    <p class="small">Bấm Hủy nếu nhập nhầm; dữ liệu không bị xóa, chỉ đánh dấu Đã hủy.</p>
+    <div id="recent"><p class="small">Đang tải…</p></div>
+  </section>
+</main>
+
+<footer class="wrap"><a id="dashLink2" href="index.html">Mở bảng tiến độ đầy đủ →</a></footer>
+
+<script src="common.js"></script>
+<script>
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const TODAY = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; })();
+
+  let ITEMS = [], CFG = {}, API = '', parsed = null, flushing = false, saving = false;
+  const ttOverride = new Map();   // loai|ct -> 'Bắt đầu' | 'Xong'
+  const removed = new Set();      // ma|ct
+  const confirmed = new Set();    // ma|loai của mã lạ đã xác nhận
+
+  const groupKey = r => r.loai + '|' + r.ct;
+  const rowKey = r => r.ma + '|' + r.ct;
+  const newId = () => (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10));
+
+  function say(text, kind) {
+    const el = $('status');
+    el.textContent = text;
+    el.className = 'status ' + (kind || 'ok');
+    clearTimeout(say.t);
+    say.t = setTimeout(() => { el.className = 'status hidden'; }, 7000);
+  }
+
+  // ---------- đọc/ghi localStorage ----------
+  const qKey = () => 'nhap_queue_' + SHEET_ID;
+  function getQueue() {
+    try { const q = JSON.parse(localStorage.getItem(qKey()) || '[]'); return Array.isArray(q) ? q : []; }
+    catch (e) { return []; }
+  }
+  function setQueue(q) {
+    try { localStorage.setItem(qKey(), JSON.stringify(q)); }
+    catch (e) { return false; }
+    renderQueue();
+    return true;
+  }
+  function enqueue(req) { const q = getQueue(); q.push(req); return setQueue(q); }
+  function renderQueue() {
+    const n = getQueue().length;
+    $('queueInfo').textContent = n ? `${n} lần chờ gửi` : '';
+    $('queueInfo').classList.toggle('hidden', !n);
+  }
+
+  // ---------- tải dữ liệu ----------
+  async function reloadData(first) {
+    try {
+      const d = await loadAll();
+      CFG = d.cfg || {};
+      ITEMS = derive(d.items, d.log);
+      API = String(CFG['Link Apps Script'] || '').trim();
+      const ten = CFG['Tên công trình'] || 'Công trình';
+      $('projectName').textContent = ten + (CFG['Mô tả'] ? ' – ' + CFG['Mô tả'] : '');
+      document.title = 'Nhập tiến độ – ' + ten;
+      $('apiWarn').classList.toggle('hidden', !!API);
+      $('loadErr').classList.add('hidden');
+      $('msg').disabled = false;
+      renderRecent(d.log || []);
+      parseNow();
+    } catch (e) {
+      $('loadErr').textContent = 'Không đọc được Google Sheet. Kiểm tra quyền chia sẻ hoặc ?sheet=. ' + e.message;
+      $('loadErr').classList.remove('hidden');
+      if (first) $('msg').disabled = true;
+      updateSave();
+    }
+  }
+
+  function renderRecent(log) {
+    const groups = new Map();
+    log.forEach(r => {
+      let g = groups.get(r.id);
+      if (!g) { g = { id: r.id, nguoi: r.nguoi, ngay: r.ngay, rows: [] }; groups.set(r.id, g); }
+      g.rows.push(r);
+    });
+    const latest = [...groups.values()].slice(-5).reverse();
+    if (!latest.length) { $('recent').innerHTML = '<p class="small">Chưa có lần nhập nào.</p>'; return; }
+    $('recent').innerHTML = latest.map(g => {
+      const codes = [...new Set(g.rows.map(r => r.ma))];
+      return `<div class="recent-item">
+        <div>
+          <div><b>${esc(g.ngay)}</b> · ${esc(g.nguoi || 'Không tên')} · ${g.rows.length} dòng</div>
+          <div class="small">${esc(codes.slice(0, 8).join(', '))}${codes.length > 8 ? ' +' + (codes.length - 8) : ''}</div>
+        </div>
+        <button class="undo" data-id="${esc(g.id)}">Hủy</button>
+      </div>`;
+    }).join('');
+    $('recent').querySelectorAll('.undo').forEach(b => { b.onclick = () => undo(b.dataset.id, b); });
+  }
+
+  // ---------- đọc tin + xem trước ----------
+  function parseNow() {
+    if (!ITEMS.length) { parsed = null; renderPreview(); return; }
+    const text = $('msg').value;
+    const ngay = $('ngay').value || TODAY;
+    if (!text.trim()) { parsed = { date: ngay, rows: [], warnings: [] }; renderPreview(); return; }
+    try {
+      parsed = parseMessage(text, ITEMS, ngay);
+      if (parsed.date && parsed.date !== $('ngay').value) $('ngay').value = parsed.date;
+    } catch (e) {
+      parsed = { date: ngay, rows: [], warnings: ['Lỗi đọc tin: ' + e.message] };
+    }
+    renderPreview();
+  }
+
+  function stateRows() {
+    return (parsed ? parsed.rows : []).map(r => {
+      const key = rowKey(r);
+      const tt = r.tt === 'Nghiệm thu' ? r.tt : (ttOverride.get(groupKey(r)) || r.tt);
+      const isRemoved = removed.has(key);
+      return { ...r, key, tt, isRemoved, keep: !isRemoved && (r.known || confirmed.has(r.ma + '|' + r.loai)) };
+    });
+  }
+
+  function currentRows() {
+    const ngay = $('ngay').value || (parsed && parsed.date) || TODAY;
+    return stateRows().filter(r => r.keep).map(r => ({
+      ngay, ma: r.ma, loai: r.loai, ct: r.ct, ten: stageName(r.loai, r.ct), tt: r.tt, bbnt: r.bbnt || ''
+    }));
+  }
+
+  function updateSave() {
+    const n = currentRows().length;
+    const btn = $('save');
+    btn.textContent = n ? `Lưu ${n} dòng` : 'Lưu';
+    btn.disabled = saving || n === 0 || !ITEMS.length || !API;
+  }
+
+  function renderPreview() {
+    const box = $('preview');
+    const rows = stateRows().filter(r => !r.isRemoved);
+    let html = '';
+
+    if (parsed && parsed.warnings && parsed.warnings.length) {
+      html += `<div class="warnbox"><b>Lưu ý</b><ul>${parsed.warnings.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>`;
+    }
+    if (!rows.length) { box.innerHTML = html; updateSave(); return; }
+
+    const groups = new Map();
+    rows.forEach(r => { if (!groups.has(groupKey(r))) groups.set(groupKey(r), []); groups.get(groupKey(r)).push(r); });
+    [...groups.values()].forEach(rs => {
+      const r0 = rs[0];
+      const isNT = rs.every(r => r.tt === 'Nghiệm thu');
+      const sample = rs.find(r => r.tt !== 'Nghiệm thu') || r0;
+      const bbnt = [...new Set(rs.map(r => r.bbnt).filter(Boolean))];
+      const chips = rs.map(r => `<button type="button" class="chip${r.known ? '' : ' unknown'}${r.keep ? '' : ' unconfirmed'}" data-key="${esc(r.key)}" title="Bấm để bỏ mã">${esc(r.ma)} ×</button>`).join('');
+      const warns = [...new Set(rs.filter(r => r.warn).map(r => `${r.ma}: ${r.warn}`))];
+      html += `<div class="group">
+        <div class="group-head">
+          <div>
+            <div class="group-title">${esc(stageName(r0.loai, r0.ct))}</div>
+            <div class="small">${rs.length} mã · ${esc(r0.loai)}</div>
+          </div>
+          ${isNT ? `<span class="nt">Nghiệm thu ${esc(bbnt.join(', ') || '')}</span>` : `<div class="seg">
+            <button type="button" data-g="${esc(groupKey(r0))}" data-tt="Bắt đầu" class="${sample.tt === 'Bắt đầu' ? 'on' : ''}">Bắt đầu</button>
+            <button type="button" data-g="${esc(groupKey(r0))}" data-tt="Xong" class="${sample.tt === 'Xong' ? 'on' : ''}">Xong</button>
+          </div>`}
+        </div>
+        <div class="chips">${chips}</div>
+        ${warns.map(w => `<div class="warnline">${esc(w)}</div>`).join('')}
+      </div>`;
+    });
+
+    const unknowns = [...new Map(rows.filter(r => !r.known).map(r => [r.ma + '|' + r.loai, r])).values()];
+    if (unknowns.length) {
+      html += `<div class="unkbox"><b>Mã ngoài danh mục</b><div class="small">Có thể gõ nhầm. Chỉ lưu khi đánh dấu xác nhận.</div>
+        ${unknowns.map(r => {
+          const k = r.ma + '|' + r.loai;
+          return `<label><input type="checkbox" class="unk-cb" data-key="${esc(k)}" ${confirmed.has(k) ? 'checked' : ''}>
+            Đúng mã này, thêm làm phát sinh: <b>${esc(r.ma)}</b> (${esc(r.loai)})</label>`;
+        }).join('')}</div>`;
+    }
+    if (removed.size) html += `<button type="button" class="restore" id="restore">Khôi phục ${removed.size} mã đã bỏ</button>`;
+
+    box.innerHTML = html;
+    box.querySelectorAll('.chip').forEach(b => { b.onclick = () => { removed.add(b.dataset.key); renderPreview(); }; });
+    box.querySelectorAll('.seg button').forEach(b => {
+      b.onclick = () => { ttOverride.set(b.dataset.g, b.dataset.tt); renderPreview(); };
+    });
+    box.querySelectorAll('.unk-cb').forEach(cb => {
+      cb.onchange = () => {
+        if (cb.checked) confirmed.add(cb.dataset.key); else confirmed.delete(cb.dataset.key);
+        renderPreview();
+      };
+    });
+    if ($('restore')) $('restore').onclick = () => { removed.clear(); renderPreview(); };
+    updateSave();
+  }
+
+  // ---------- gửi lên Apps Script ----------
+  async function postReq(req) {
+    const res = await fetch(API, { method: 'POST', body: JSON.stringify(req), redirect: 'follow' });
+    const txt = await res.text();
+    let data;
+    try { data = JSON.parse(txt); }
+    catch (e) { throw new Error('Máy chủ trả về dữ liệu không phải JSON.'); }
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return data;
+  }
+
+  function resetForm() {
+    $('msg').value = '';
+    $('ngay').value = TODAY;
+    parsed = { date: TODAY, rows: [], warnings: [] };
+    ttOverride.clear(); removed.clear(); confirmed.clear();
+    renderPreview();
+  }
+
+  async function save() {
+    parseNow();
+    const rows = currentRows();
+    if (!rows.length) return;
+    if (!API) return say('Chưa có Link Apps Script trong Cấu hình — cần deploy Apps Script trước.', 'err');
+    const nguoi = $('nguoi').value.trim();
+    if (!nguoi) { $('nguoi').focus(); return say('Nhập tên người nhập trước khi lưu.', 'err'); }
+    try { localStorage.setItem('nhap_nguoi', nguoi); } catch (e) {}
+
+    const known = new Set(ITEMS.map(it => it.ma));
+    const news = new Map();
+    rows.forEach(r => { if (!known.has(r.ma)) news.set(r.ma, { ma: r.ma, loai: r.loai }); });
+    const req = { action: 'add', id: newId(), nguoi, ghichu: '', rows, newItems: [...news.values()] };
+
+    saving = true; updateSave();
+    $('save').textContent = 'Đang lưu…';
+    if (!navigator.onLine) {
+      if (!enqueue(req)) {
+        saving = false; updateSave();
+        return say('Mất mạng và không lưu được hàng chờ trên máy này. Chưa lưu gì, thử lại khi có mạng.', 'err');
+      }
+      resetForm(); saving = false; updateSave();
+      return say(`Mất mạng: ${rows.length} dòng đã vào hàng chờ, sẽ tự gửi lại.`, 'warn');
+    }
+    try {
+      const data = await postReq(req);
+      if (!data.ok) {
+        saving = false; updateSave();
+        return say(data.error || 'Máy chủ không lưu được.', 'err');
+      }
+      resetForm(); saving = false; updateSave();
+      say(data.dup ? 'Lần nhập này đã có trên Sheet.' : `Đã lưu ${rows.length} dòng.`, 'ok');
+      reloadData();
+    } catch (e) {
+      // shortcut: lỗi mạng/máy chủ đều xếp hàng chờ; chỉ bỏ khi máy chủ trả ok:false (xem flushQueue)
+      if (!enqueue(req)) {
+        saving = false; updateSave();
+        return say(`Chưa gửi được (${e.message}) và không lưu được hàng chờ. Chưa lưu gì, thử lại.`, 'err');
+      }
+      resetForm(); saving = false; updateSave();
+      say(`Chưa gửi được (${e.message}): ${rows.length} dòng đã vào hàng chờ, sẽ tự gửi lại.`, 'warn');
+    }
+  }
+
+  async function flushQueue() {
+    if (flushing || !API || !navigator.onLine) { renderQueue(); return; }
+    const q = getQueue();
+    if (!q.length) { renderQueue(); return; }
+    flushing = true;
+    const remain = [];
+    let sent = 0, rejected = 0;
+    for (const req of q) {
+      try {
+        const data = await postReq(req);
+        if (data.ok) sent++; else rejected++;
+      } catch (e) { remain.push(req); }
+    }
+    // máy chủ từ chối thì bỏ khỏi hàng chờ để không kẹt; người nhập phải nhập lại
+    setQueue(remain);
+    flushing = false;
+    if (sent) { say(`Đã gửi ${sent} lần nhập đang chờ.`, 'ok'); await reloadData(); }
+    if (rejected) say(`${rejected} lần chờ bị máy chủ từ chối, cần nhập lại.`, 'err');
+  }
+
+  async function undo(id, btn) {
+    if (!API) return say('Chưa có Link Apps Script trong Cấu hình — cần deploy Apps Script trước.', 'err');
+    if (!confirm('Hủy lần nhập này? Các dòng sẽ được đánh dấu Đã hủy.')) return;
+    btn.disabled = true; btn.textContent = 'Đang hủy…';
+    try {
+      const data = await postReq({ action: 'undo', id });
+      if (!data.ok) throw new Error(data.error || 'Máy chủ không hủy được.');
+      say('Đã hủy lần nhập.', 'ok');
+      await reloadData();
+    } catch (e) {
+      say('Không hủy được: ' + e.message, 'err');
+      btn.disabled = false; btn.textContent = 'Hủy';
+    }
+  }
+
+  // ---------- khởi động ----------
+  $('ngay').value = TODAY;
+  try { $('nguoi').value = localStorage.getItem('nhap_nguoi') || ''; } catch (e) {}
+  $('dashLink').href = 'index.html?sheet=' + encodeURIComponent(SHEET_ID);
+  $('dashLink2').href = $('dashLink').href;
+  $('nguoi').addEventListener('input', () => { try { localStorage.setItem('nhap_nguoi', $('nguoi').value.trim()); } catch (e) {} });
+  let timer;
+  $('msg').addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      // tin đổi thì bỏ các lựa chọn xem trước cũ, tránh áp nhầm sang mã mới
+      removed.clear(); ttOverride.clear();
+      parseNow();
+    }, 200);
+  });
+  $('ngay').addEventListener('change', parseNow);
+  $('save').addEventListener('click', save);
+  window.addEventListener('online', () => { say('Có mạng lại, đang gửi hàng chờ…', 'warn'); reloadData().then(flushQueue); });
+  renderQueue();
+  reloadData(true).then(flushQueue);
+})();
+</script>
+</body>
+</html>

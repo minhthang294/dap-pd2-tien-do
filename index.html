@@ -3,21 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
 <title>Báo cáo tiến độ PD2 – Cảng DAP</title>
 <style>
-:root{--bg:#f4f6fb;--card:#fff;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--brand:#0f4c81;
---s0:#cbd5e1;--s1:#f59e0b;--s3:#3b82f6;--s4:#8b5cf6;--s5:#16a34a}
+:root{--bg:#f4f6fb;--card:#fff;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--brand:#0f4c81}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.5}
 .hero{background:linear-gradient(135deg,#0f4c81,#1f7a8c);color:#fff;padding:32px 20px 70px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 .hero h1{margin:0 0 6px;font-size:clamp(22px,3.2vw,32px)}
 .hero p{margin:0;opacity:.9}
-.badge.warn{background:#fde68a;color:#7c2d12}
 .badge{display:inline-block;background:rgba(255,255,255,.18);border-radius:999px;padding:3px 12px;font-size:13px;margin-bottom:12px}
+.badge.warn{background:#fde68a;color:#7c2d12}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;background:#fff;color:#0f4c81;text-decoration:none;font-weight:600;font-size:14px;padding:9px 16px;border-radius:10px;border:1px solid transparent}
+.btn.ghost{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.5)}
+.btn:hover{opacity:.9}
 .lead{background:var(--card);border-radius:14px;padding:18px 22px;margin:-48px auto 20px;box-shadow:0 6px 20px rgba(15,76,129,.12);font-size:17px}
 .lead b{color:var(--brand)}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:22px}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-bottom:22px}
 .kpi{background:var(--card);border-radius:14px;padding:16px 18px;border-top:5px solid var(--c);box-shadow:0 2px 8px rgba(0,0,0,.05)}
 .kpi .l{font-size:13px;color:var(--mut)}
 .kpi .v{font-size:34px;font-weight:700;color:var(--c);line-height:1.15}
@@ -25,238 +29,409 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Robot
 .kpi .n{font-size:12.5px;color:var(--mut)}
 .bar{height:7px;background:#eef1f5;border-radius:9px;margin-top:8px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--c)}
-.card{background:var(--card);border-radius:14px;padding:20px 22px;margin-bottom:22px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.card{background:var(--card);border-radius:14px;padding:20px 22px;margin-bottom:22px;box-shadow:0 2px 8px rgba(0,0,0,.05);min-width:0}
 .card h2{margin:0 0 4px;font-size:19px;color:var(--brand)}
 .card .d{margin:0 0 14px;color:var(--mut);font-size:14px}
 .grid2{display:grid;align-items:start;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:22px}
-.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin:6px 0 12px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;margin:6px 0 12px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
-.sw{width:14px;height:14px;border-radius:4px;display:inline-block}
-.steps .row{display:grid;grid-template-columns:150px 1fr 90px;align-items:center;gap:10px;margin:9px 0;font-size:14px}
-.steps .track{height:24px;background:#eef1f5;border-radius:8px;overflow:hidden}
-.steps .track i{display:block;height:100%;border-radius:8px}
-.steps .num{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
-.stack .row{display:grid;grid-template-columns:90px 1fr 40px;align-items:center;gap:10px;margin:10px 0;font-size:14px}
+.sw{width:14px;height:14px;border-radius:4px;display:inline-block;flex:none}
+.note{color:var(--mut);font-size:12.5px;margin:8px 0 0}
+.stagebox{margin-bottom:18px}
+.stagebox:last-child{margin-bottom:0}
+.stagebox h3{font-size:15px;margin:0 0 8px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.stagebox h3 small{color:var(--mut);font-weight:400;font-size:12.5px}
+.steps .row{display:grid;grid-template-columns:230px 1fr 140px;align-items:center;gap:10px;margin:8px 0;font-size:14px}
+.steps .track{display:flex;height:22px;background:#eef1f5;border-radius:6px;overflow:hidden}
+.steps .track i{display:block;height:100%}
+.steps .track i.doing{opacity:.45}
+.steps .num{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;font-size:13px}
+.stack .row{display:grid;grid-template-columns:90px 1fr 40px;align-items:center;gap:10px;margin:9px 0;font-size:14px}
 .stack .track{display:flex;height:28px;border-radius:8px;overflow:hidden;background:#eef1f5}
-.stack .track i{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12.5px;font-weight:600;font-style:normal}
-.stack .track i.s0{color:#334155}
+.stack .track i{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;font-style:normal;min-width:0}
+.stack .num{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.codelist{max-height:320px;overflow:auto;padding-right:4px}
+.grp{margin-bottom:12px}
+.grp h3{font-size:14px;margin:0 0 6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{border-radius:6px;padding:2px 7px;font-size:12.5px;font-weight:600;color:var(--ink);background:#f1f5f9;border:1px solid var(--line)}
+.chip.ps{border:1px dashed #111}
+.empty{color:var(--mut);font-size:14px;margin:0}
 table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
 th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
-th{background:#f8fafc;color:var(--mut);font-weight:600;font-size:13px;position:sticky;top:0}
+th{background:#f8fafc;color:var(--mut);font-weight:600;font-size:13px}
 td.r,th.r{text-align:right}
-.tw{overflow:auto;max-height:520px;border:1px solid var(--line);border-radius:10px}
-.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12.5px;font-weight:600;color:#fff}
-.pill.s0{color:#334155}
-.cols{display:flex;align-items:flex-end;gap:10px;height:200px;padding-top:20px;border-bottom:2px solid var(--line)}
-.cols .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
-.cols .c b{font-size:13px;margin-bottom:3px}
-.cols .c i{display:block;width:100%;max-width:46px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#1f7a8c,#0f4c81)}
-.cols .c i.unk{background:repeating-linear-gradient(45deg,#cbd5e1 0 6px,#e2e8f0 6px 12px)}
-.xl{display:flex;gap:10px;font-size:12px;color:var(--mut)}
-.xl span{flex:1;text-align:center}
+.tw{overflow:auto;max-height:560px;border:1px solid var(--line);border-radius:10px}
 .map{overflow-x:auto}
 .map svg{min-width:860px;width:100%;height:auto}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border-radius:7px;padding:2px 8px;font-size:13px;font-weight:600;color:#fff}
-.chip.ps{outline:2px dashed #111;outline-offset:1px}
-.grp{margin-bottom:14px}
-.grp h3{font-size:15px;margin:0 0 6px;display:flex;align-items:center;gap:8px}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
-.filters select,.filters input{padding:6px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:14px;background:#fff}
+.filters select,.filters input{padding:6px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:14px;background:#fff;min-width:0}
+.heat{overflow-x:auto;margin-bottom:14px}
+.heat-t{font-size:14px;margin:4px 0 6px;color:var(--brand)}
+.heat table{font-size:12.5px;border-collapse:separate;border-spacing:2px}
+.heat th,.heat td{padding:5px 6px;text-align:center;border:0;border-radius:5px;white-space:nowrap}
+.heat thead th{background:#f1f5f9;color:#475569;font-size:12px}
+.heat tbody th{background:#f8fafc;text-align:left;font-weight:600;color:var(--ink);min-width:190px;font-size:12.5px}
+.heat td.z{background:#fbfcfe}
 details{background:var(--card);border-radius:14px;padding:16px 22px;margin-bottom:22px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
 summary{cursor:pointer;font-weight:600;color:var(--brand)}
+details ol{margin:0 0 10px;padding-left:22px}
 footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 0 30px}
-@media (max-width:560px){.steps .row{grid-template-columns:110px 1fr 70px}.grid2{grid-template-columns:1fr}}
-@media print{body{background:#fff}.hero{padding:16px 20px 50px}.card,.kpi,details{box-shadow:none;border:1px solid #ddd;break-inside:avoid}.tw{max-height:none;overflow:visible}.filters{display:none}details>*{display:block}}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){
+  .wrap{padding:0 12px}
+  .hero{padding:24px 12px 64px}
+  .lead{padding:16px 18px;font-size:16px}
+  .kpis{grid-template-columns:repeat(2,1fr);gap:10px}
+  .kpi{padding:12px 14px}.kpi .v{font-size:28px}
+  .card{padding:16px 14px}
+  .grid2{grid-template-columns:1fr}
+  .steps .row{grid-template-columns:1fr auto;gap:4px 10px}
+  .steps .row>span:first-child{grid-column:1;grid-row:1;font-size:13px}
+  .steps .row .num{grid-column:2;grid-row:1}
+  .steps .row .track{grid-column:1/-1;grid-row:2}
+  .stack .row{grid-template-columns:74px 1fr 30px}
+  .heat tbody th{min-width:150px;white-space:normal}
+  .filters input{flex:1 1 100%}
+}
+@media print{body{background:#fff}.hero{padding:16px 20px 50px}.card,.kpi,details{box-shadow:none;border:1px solid #ddd;break-inside:avoid}.tw{max-height:none;overflow:visible}.filters,.btns{display:none}details>*{display:block}}
 </style>
 </head>
 <body>
 <div class="hero"><div class="wrap">
   <span class="badge" id="badge">Đang tải số liệu từ sổ tiến độ…</span>
-  <h1>Báo cáo tiến độ thi công – Phân đoạn 2</h1>
-  <p>Sửa chữa vết nứt cọc và dầm cầu cảng nhà máy DAP · Cầu chính gồm Bunke liền kề · Chủ đầu tư: Công ty CP DAP – Vinachem</p>
+  <h1 id="title">Báo cáo tiến độ thi công – Phân đoạn 2</h1>
+  <p id="desc">Sửa chữa vết nứt cọc và dầm cầu cảng nhà máy DAP</p>
+  <div class="btns">
+    <a class="btn" id="btn-nhap" href="nhap.html">Nhập tiến độ</a>
+    <a class="btn ghost" id="btn-xls" href="#" target="_blank" rel="noopener">Tải Excel</a>
+  </div>
 </div></div>
 <div class="wrap">
-  <div class="lead" id="lead"></div>
+  <div class="lead" id="lead">Đang dựng số liệu…</div>
   <div class="kpis" id="kpis"></div>
 
-  <div class="grid2">
-    <div class="card"><h2>Tiến độ cọc thiết kế theo từng bước</h2>
-      <p class="d">Số cọc thiết kế đã làm xong mỗi bước. Cọc ở bước sau được tính là đã qua các bước trước.</p>
-      <div class="steps" id="steps"></div></div>
-    <div class="card"><h2>Tiến độ cọc thiết kế theo nhóm</h2>
-      <p class="d">Mỗi thanh là toàn bộ cọc của một nhóm, chia theo bước hiện tại của từng cọc (mỗi cọc chỉ nằm ở một ô). Số cọc đã đổ vữa = ô tím + ô xanh lá.</p>
-      <div class="legend" id="legend"></div>
-      <div class="stack" id="stack"></div></div>
+  <div class="card">
+    <h2>Tiến độ từng công tác</h2>
+    <p class="d">Cọc thiết kế, dầm và cọc phát sinh tính riêng. Phần đậm là đã xong, phần nhạt là đang làm, tính trên tổng số cấu kiện của loại đó. Cấu kiện đã qua bước sau được tính là đã qua các bước trước.</p>
+    <div id="stagebars"></div>
+    <p class="note">Tiến độ chính của công trình tính trên cọc thiết kế; cọc phát sinh ngoài thiết kế không tính vào tiến độ này.</p>
   </div>
 
-  <div class="card"><h2>Sơ đồ mặt bằng tiến độ cọc</h2>
-    <p class="d">Vị trí cọc theo hàng trục và trục số, gồm cả cọc phát sinh (ô viền đứt). Màu là bước hiện tại. Rê chuột vào cọc để xem chi tiết.</p>
+  <div class="card">
+    <h2>Cọc thiết kế theo nhóm</h2>
+    <p class="d">Mỗi thanh là toàn bộ cọc thiết kế của một nhóm, chia theo công tác hiện tại (đang làm hoặc kế tiếp sau bước đã xong gần nhất).</p>
+    <div class="legend" id="legend"></div>
+    <div class="stack" id="stack"></div>
+    <p class="note">Màu nhạt dần là công tác sớm, đậm dần là công tác muộn; ô xám là chưa thi công.</p>
+  </div>
+
+  <div class="card">
+    <h2>Sơ đồ mặt bằng tiến độ cọc</h2>
+    <p class="d">Vị trí cọc theo hàng trục và trục số, gồm cả cọc phát sinh. Màu là công tác hiện tại. Rê chuột vào cọc để xem chi tiết.</p>
     <div class="legend" id="legend2"></div>
-    <div class="map" id="map"></div></div>
-
-  <div class="grid2">
-    <div class="card"><h2>Số cọc thiết kế bắt đầu đục theo ngày</h2>
-      <p class="d">Theo ngày đục lần đầu ghi trong sổ tiến độ.</p>
-      <div class="cols" id="cols"></div><div class="xl" id="xl"></div></div>
-    <div class="card"><h2>Dầm</h2>
-      <p class="d">Dầm mới ở bước đục bê tông om vỡ.</p>
-      <div class="tw"><table><thead><tr><th>Dầm</th><th>Khu vực</th><th>Nhóm</th><th>Tình trạng</th><th>Ngày đục</th></tr></thead><tbody id="tdam"></tbody></table></div></div>
+    <div class="map" id="map"></div>
+    <p class="note">Ô viền đứt là cọc phát sinh ngoài thiết kế. Sơ đồ đơn giản hóa theo trục, chỉ thể hiện cọc trong phạm vi sửa chữa.</p>
   </div>
 
-  <div class="card"><h2>Danh sách cọc thiết kế theo tình trạng</h2>
-    <div id="groups"></div></div>
+  <div class="card">
+    <h2>Sản lượng theo ngày</h2>
+    <p class="d">Số mã ghi “Xong” mỗi công tác trong 14 ngày gần nhất. Rê chuột vào ô để xem danh sách mã.</p>
+    <div id="heat"></div>
+    <p class="note">Cột là ngày (dd/mm), hàng là công tác. Ô đậm hơn là nhiều mã xong hơn; ô trống là không có. Dấu * là cọc phát sinh.</p>
+  </div>
 
-  <div class="card"><h2>Cọc phát sinh ngoài thiết kế</h2>
-    <p class="d">Theo biên bản phát sinh PD2. Tính riêng, không phân vào nhóm cọc và không tính vào tiến độ cọc thiết kế ở trên.</p>
-    <div class="steps" id="psteps"></div>
-    <div id="pgroups" style="margin-top:14px"></div></div>
-
-  <div class="card"><h2>Bảng chi tiết từng cọc</h2>
-    <div class="filters">
-      <input id="q" placeholder="Tìm mã cọc…">
-      <select id="fk"><option value="">Tất cả khu vực</option><option>Cầu chính</option><option>Bunke</option></select>
-      <select id="fn"><option value="">Tất cả nhóm</option><option>Nhóm I</option><option>Nhóm II</option><option>Nhóm III</option><option>Không phân nhóm</option></select>
-      <select id="fs"><option value="">Tất cả tình trạng</option></select>
+  <div class="grid2">
+    <div class="card">
+      <h2>Đang làm dở</h2>
+      <p class="d">Công tác đã ghi “Bắt đầu” nhưng chưa ghi “Xong”, theo công tác.</p>
+      <div id="doing" class="codelist"></div>
+      <p class="note">Số trong ngoặc là số cấu kiện. Ô viền đứt là cọc phát sinh.</p>
     </div>
-    <div class="tw"><table><thead><tr><th>Cọc</th><th>Khu vực</th><th>Nhóm</th><th class="r">t (cm)</th><th>Nguồn</th><th>Tình trạng</th><th>Ngày đục</th></tr></thead><tbody id="tcoc"></tbody></table></div></div>
+    <div class="card">
+      <h2>Thi công xong, chưa nghiệm thu</h2>
+      <p class="d">Công tác đã ghi “Xong” nhưng chưa có số biên bản nghiệm thu (BBNT), theo công tác.</p>
+      <div id="waitnt" class="codelist"></div>
+      <p class="note">Nghiệm thu ghi riêng theo từng công tác; ô trống nghĩa là chưa có BBNT.</p>
+    </div>
+  </div>
 
-  <details><summary>Quy trình thi công và các lưu ý về số liệu</summary>
-    <p><b>Trình tự thi công một cọc:</b></p>
-    <ol><li>Đục bê tông om vỡ (chiều sâu t theo nhóm cọc).</li><li>Tẩy gỉ cốt thép, vệ sinh bề mặt.</li><li>Lăn keo epoxy, xoa cát tạo nhám.</li><li>Bọc vỏ composite, đổ vữa không co ngót (Sumen grout).</li><li>Trám vá cổ cọc: hoàn thiện phần thi công, chờ nghiệm thu.</li></ol>
-    <p><b>Lưu ý:</b></p>
-    <ul>
-      <li>"Xong" là thi công xong, chưa phải nghiệm thu. Chưa có biên bản nghiệm thu (BBNT) cho cấu kiện nào.</li>
-      <li>4 cọc bunke trục 152 (A152, B152, D152, E152) đã trám vá cổ cọc xong; sổ chưa có ngày của từng bước.</li>
-      <li>A153 và D153 đã đổ vữa 29/11 nhưng sổ chưa ghi ngày đục, tẩy gỉ, epoxy.</li>
-      <li>Một số ngày lăn epoxy, xoa cát (G62, G65, H53, H62, H65) là ngày được báo, có thể không phải ngày làm thực tế.</li>
-      <li>Hồ sơ có 19 cọc phát sinh ngoài thiết kế; đến 29/11 đã thi công 8 cọc. Cọc phát sinh có chiều dài vết nứt ≤ 0,5 m tính là nhóm I (G77, E157), còn lại tính là nhóm II. Chiều sâu đục t của cọc phát sinh chưa có số liệu.</li>
-      <li>Dầm "F66-68" ở hiện trường được ghi theo tên thiết kế là F-66-67. Ngày đục dầm A-B-153 và B-D-153 (28/11) là ngày được báo.</li>
-      <li>Sơ đồ mặt bằng là sơ đồ đơn giản hóa theo trục, chỉ thể hiện các cọc trong phạm vi sửa chữa.</li>
-    </ul>
+  <div class="card">
+    <h2>Bảng chi tiết</h2>
+    <div class="filters">
+      <input id="q" placeholder="Tìm mã…">
+      <select id="fl"><option value="">Tất cả loại</option><option>Cọc</option><option>Dầm</option></select>
+      <select id="fk"><option value="">Tất cả khu vực</option><option>Cầu chính</option><option>Bunke</option></select>
+      <select id="fn"><option value="">Tất cả nhóm</option></select>
+      <select id="fc"><option value="">Tất cả công tác hiện tại</option></select>
+    </div>
+    <div class="tw"><table><thead><tr><th>Mã</th><th>Loại</th><th>Khu vực</th><th>Nhóm</th><th class="r">t (cm)</th><th>Nguồn</th><th>Công tác hiện tại</th><th>Tình trạng</th><th>Cập nhật</th></tr></thead><tbody id="tcoc"></tbody></table></div>
+    <p class="note" id="tcount"></p>
+  </div>
+
+  <details><summary>Quy trình thi công và cách đọc số liệu</summary>
+    <div id="proc"></div>
+    <p><b>Lưu ý:</b> “Xong” là thi công xong, chưa phải nghiệm thu; nghiệm thu ghi riêng theo từng công tác kèm số BBNT. Cọc phát sinh ngoài thiết kế được tính riêng, không phân nhóm và không tính vào tiến độ cọc thiết kế. Ngày trên sổ là ngày ghi nhận, có thể không phải ngày làm thực tế.</p>
   </details>
-  <footer id="foot">Nguồn: sổ tiến độ thi công PD2 (Google Sheet). Tải lại trang để lấy số liệu mới nhất.</footer>
+  <footer>Nguồn: sổ tiến độ thi công PD2 (Google Sheet). Tải lại trang để lấy số liệu mới nhất.</footer>
 </div>
 
+<script src="common.js"></script>
 <script>
-const SNAP = [{"ma": "A152", "loai": "Cọc", "nhom": "Nhóm III", "t_cm": "5", "khu_vuc": "Bunke", "nguon": "Thiết kế", "buoc": 5, "tinh_trang": "Hoàn thiện đến trám vá cổ cọc", "ngay_duc": ""}, {"ma": "A153", "loai": "Cọc", "nhom": "Nhóm III", "t_cm": "5", "khu_vuc": "Bunke", "nguon": "Thiết kế", "buoc": 4, "tinh_trang": "Đã bọc vỏ, đổ vữa (chờ trám vá)", "ngay_duc": ""}, {"ma": "A-B-153", "loai": "Dầm", "nhom": "Nhóm I", "t_cm": "", "khu_vuc": "Bunke", "nguon": "Thiết kế", "buoc": 1, "tinh_trang": "Đã đục", "ngay_duc": "2026-11-28"}, {"ma": "A154", "loai": "Cọc", "nhom": "Nhóm II", "t_cm": "3", "khu_vuc": "Bunke", "nguon": "Thiết kế", "buoc": 0, "tinh_trang": "Chưa đục", "ngay_duc": ""}, {"ma": "A155", "loai": "Cọc", "nhom": "Nhóm III", "t_cm": "5", "khu_vuc": "Bunke", "nguon": "Thiết kế", "buoc": 4, "tinh_trang": "Đã bọc vỏ, đổ vữa (chờ trám vá)", "ngay_duc": "2026-11-22"}, {"ma": "B152", "loai": "Cọc", "nhom": "Nhóm III", "t_cm": "5", "khu_vuc": "Bunke", "nguon": "Thiết kế", "buoc": 5, "tinh_trang": "Hoàn thiện đến trám vá cổ cọc", "ngay_duc": ""}, {"ma": "B153", "loai": "Cọc", "nhom": "Nhóm III", "t_cm": "5", "khu_vuc": "Bunke", "nguon": "Thiết kế", "buoc": 4, "tinh_trang": "Đã bọc vỏ, đổ vữa (chờ trám vá)", "ngay_duc": "2026-11-22"}, {"ma": "B-D-153", "loai": "Dầm", "nhom": "Nhóm I", "t_cm": "", "khu_vuc": "Bunke", "nguon": "Thiết kế", "buoc": 1, "tinh_trang": "Đã đục", "ngay_duc": "2026-11-28"}, {"ma": "B154", "loai": "Cọc", "nhom": "Nhóm II", "t_cm": "1", "khu_vuc": "Bunke", "nguon": "Thiết kế", "buoc": 0, "tinh_trang": "Chưa đục", "ngay_duc": ""}, {"ma": "B155", "loai": "Cọc", "nhom": "Nhóm III", "t_cm": "5", "khu_vuc": "Bunke", "nguon": "Thiết kế", "buoc": 4, "tinh_trang": "Đã bọc vỏ, đổ vữa (chờ trám vá)", "ngay_duc": "2026-11-22"}, {"ma": "D152", "loai": "Cọc", "nhom": "Nhóm III", "t_cm": "5", "khu_vuc": "Bunke", "nguon": "Thiết kế", "buoc": 5, "tinh_trang": "Hoàn thiện đến trám vá cổ cọc", "ngay_duc": ""}, {"ma": "D153", "loai": "Cọc", "nhom": "Nhóm III", "t_cm": "5", "khu_vuc": "Bunke", "nguon": "Thiết kế", "buoc": 4, "tinh_trang": "Đã bọc vỏ, đổ vữa (chờ trám vá)", "ngay_duc": ""}, {"ma": "D156", "loai": "Cọc", "nhom": "Nhóm III", "t_cm": "5", "khu_vuc": "Bunke", "nguon": "Thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-28"}, {"ma": "D157", "loai": "Cọc", "nhom": "Nhóm III", "t_cm": "5", "khu_vuc": "Bunke", "nguon": "Thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-28"}, {"ma": "E152", "loai": "Cọc", "nhom": "Nhóm II", "t_cm": "2", "khu_vuc": "Bunke", "nguon": "Thiết kế", "buoc": 5, "tinh_trang": "Hoàn thiện đến trám vá cổ cọc", "ngay_duc": ""}, {"ma": "E153", "loai": "Cọc", "nhom": "Nhóm II", "t_cm": "2", "khu_vuc": "Bunke", "nguon": "Thiết kế", "buoc": 4, "tinh_trang": "Đã bọc vỏ, đổ vữa (chờ trám vá)", "ngay_duc": "2026-11-22"}, {"ma": "E154", "loai": "Cọc", "nhom": "Nhóm II", "t_cm": "2", "khu_vuc": "Bunke", "nguon": "Thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-29"}, {"ma": "E155", "loai": "Cọc", "nhom": "Nhóm II", "t_cm": "2", "khu_vuc": "Bunke", "nguon": "Thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-22"}, {"ma": "E156", "loai": "Cọc", "nhom": "Nhóm III", "t_cm": "5", "khu_vuc": "Bunke", "nguon": "Thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-28"}, {"ma": "F54", "loai": "Cọc", "nhom": "Nhóm II", "t_cm": "2", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 5, "tinh_trang": "Hoàn thiện đến trám vá cổ cọc", "ngay_duc": "2026-11-22"}, {"ma": "F55", "loai": "Cọc", "nhom": "Nhóm II", "t_cm": "2", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 5, "tinh_trang": "Hoàn thiện đến trám vá cổ cọc", "ngay_duc": "2026-11-22"}, {"ma": "F57", "loai": "Cọc", "nhom": "Nhóm III", "t_cm": "7", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 5, "tinh_trang": "Hoàn thiện đến trám vá cổ cọc", "ngay_duc": "2026-11-22"}, {"ma": "F64", "loai": "Cọc", "nhom": "Nhóm II", "t_cm": "2", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 4, "tinh_trang": "Đã bọc vỏ, đổ vữa (chờ trám vá)", "ngay_duc": "2026-11-22"}, {"ma": "F66", "loai": "Cọc", "nhom": "Nhóm I", "t_cm": "", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-29"}, {"ma": "F67", "loai": "Cọc", "nhom": "Nhóm III", "t_cm": "5", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-22"}, {"ma": "F69", "loai": "Cọc", "nhom": "Nhóm II", "t_cm": "3", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-22"}, {"ma": "F70", "loai": "Cọc", "nhom": "Nhóm III", "t_cm": "5", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 0, "tinh_trang": "Chưa đục", "ngay_duc": ""}, {"ma": "F72", "loai": "Cọc", "nhom": "Nhóm III", "t_cm": "5", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 0, "tinh_trang": "Chưa đục", "ngay_duc": ""}, {"ma": "F73", "loai": "Cọc", "nhom": "Nhóm II", "t_cm": "2", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-28"}, {"ma": "F75", "loai": "Cọc", "nhom": "Nhóm II", "t_cm": "2", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-28"}, {"ma": "F76", "loai": "Cọc", "nhom": "Nhóm II", "t_cm": "2", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-29"}, {"ma": "F82", "loai": "Cọc", "nhom": "Nhóm II", "t_cm": "3", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-27"}, {"ma": "F84", "loai": "Cọc", "nhom": "Nhóm II", "t_cm": "3", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-27"}, {"ma": "F88", "loai": "Cọc", "nhom": "Nhóm III", "t_cm": "5", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-27"}, {"ma": "F90", "loai": "Cọc", "nhom": "Nhóm III", "t_cm": "5", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-27"}, {"ma": "F91", "loai": "Cọc", "nhom": "Nhóm III", "t_cm": "5", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-27"}, {"ma": "F93", "loai": "Cọc", "nhom": "Nhóm II", "t_cm": "3", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-27"}, {"ma": "F94", "loai": "Cọc", "nhom": "Nhóm III", "t_cm": "5", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-27"}, {"ma": "F96", "loai": "Cọc", "nhom": "Nhóm III", "t_cm": "7", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-27"}, {"ma": "F-66-67", "loai": "Dầm", "nhom": "Nhóm I", "t_cm": "", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 1, "tinh_trang": "Đã đục", "ngay_duc": "2026-11-22"}, {"ma": "F-76-78", "loai": "Dầm", "nhom": "Nhóm I", "t_cm": "", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 1, "tinh_trang": "Đã đục", "ngay_duc": "2026-11-29"}, {"ma": "F-79-84", "loai": "Dầm", "nhom": "Nhóm I", "t_cm": "", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 0, "tinh_trang": "Chưa đục", "ngay_duc": ""}, {"ma": "G50", "loai": "Cọc", "nhom": "Nhóm II", "t_cm": "3", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 5, "tinh_trang": "Hoàn thiện đến trám vá cổ cọc", "ngay_duc": "2026-11-22"}, {"ma": "G62", "loai": "Cọc", "nhom": "Nhóm II", "t_cm": "3", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 4, "tinh_trang": "Đã bọc vỏ, đổ vữa (chờ trám vá)", "ngay_duc": "2026-11-21"}, {"ma": "G65", "loai": "Cọc", "nhom": "Nhóm II", "t_cm": "3", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 4, "tinh_trang": "Đã bọc vỏ, đổ vữa (chờ trám vá)", "ngay_duc": "2026-11-22"}, {"ma": "G83", "loai": "Cọc", "nhom": "Nhóm II", "t_cm": "3", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-26"}, {"ma": "G89", "loai": "Cọc", "nhom": "Nhóm II", "t_cm": "3", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-26"}, {"ma": "G-F-89", "loai": "Dầm", "nhom": "Nhóm II", "t_cm": "", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 1, "tinh_trang": "Đã đục", "ngay_duc": "2026-11-29"}, {"ma": "G92", "loai": "Cọc", "nhom": "Nhóm III", "t_cm": "5", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-27"}, {"ma": "H50", "loai": "Cọc", "nhom": "Nhóm III", "t_cm": "5", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 5, "tinh_trang": "Hoàn thiện đến trám vá cổ cọc", "ngay_duc": "2026-11-22"}, {"ma": "H53", "loai": "Cọc", "nhom": "Nhóm II", "t_cm": "3", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 5, "tinh_trang": "Hoàn thiện đến trám vá cổ cọc", "ngay_duc": "2026-11-22"}, {"ma": "H59", "loai": "Cọc", "nhom": "Nhóm II", "t_cm": "3", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 4, "tinh_trang": "Đã bọc vỏ, đổ vữa (chờ trám vá)", "ngay_duc": "2026-11-26"}, {"ma": "H62", "loai": "Cọc", "nhom": "Nhóm II", "t_cm": "2", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 5, "tinh_trang": "Hoàn thiện đến trám vá cổ cọc", "ngay_duc": "2026-11-22"}, {"ma": "H65", "loai": "Cọc", "nhom": "Nhóm II", "t_cm": "3", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 5, "tinh_trang": "Hoàn thiện đến trám vá cổ cọc", "ngay_duc": "2026-11-22"}, {"ma": "H68", "loai": "Cọc", "nhom": "Nhóm III", "t_cm": "5", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-25"}, {"ma": "H74", "loai": "Cọc", "nhom": "Nhóm III", "t_cm": "5", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-26"}, {"ma": "H77", "loai": "Cọc", "nhom": "Nhóm I", "t_cm": "", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-26"}, {"ma": "H80", "loai": "Cọc", "nhom": "Nhóm III", "t_cm": "5", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-26"}, {"ma": "H89", "loai": "Cọc", "nhom": "Nhóm III", "t_cm": "5", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-26"}, {"ma": "H-G-89", "loai": "Dầm", "nhom": "Nhóm II", "t_cm": "", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 1, "tinh_trang": "Đã đục", "ngay_duc": "2026-11-29"}, {"ma": "I49", "loai": "Cọc", "nhom": "Nhóm III", "t_cm": "5", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 5, "tinh_trang": "Hoàn thiện đến trám vá cổ cọc", "ngay_duc": "2026-11-22"}, {"ma": "I51", "loai": "Cọc", "nhom": "Nhóm III", "t_cm": "5", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 5, "tinh_trang": "Hoàn thiện đến trám vá cổ cọc", "ngay_duc": "2026-11-22"}, {"ma": "I55", "loai": "Cọc", "nhom": "Nhóm III", "t_cm": "5", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 5, "tinh_trang": "Hoàn thiện đến trám vá cổ cọc", "ngay_duc": "2026-11-22"}, {"ma": "I57", "loai": "Cọc", "nhom": "Nhóm II", "t_cm": "3", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 5, "tinh_trang": "Hoàn thiện đến trám vá cổ cọc", "ngay_duc": "2026-11-22"}, {"ma": "I58", "loai": "Cọc", "nhom": "Nhóm III", "t_cm": "5", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 5, "tinh_trang": "Hoàn thiện đến trám vá cổ cọc", "ngay_duc": "2026-11-22"}, {"ma": "I60", "loai": "Cọc", "nhom": "Nhóm III", "t_cm": "5", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 5, "tinh_trang": "Hoàn thiện đến trám vá cổ cọc", "ngay_duc": "2026-11-22"}, {"ma": "I63", "loai": "Cọc", "nhom": "Nhóm II", "t_cm": "3", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 4, "tinh_trang": "Đã bọc vỏ, đổ vữa (chờ trám vá)", "ngay_duc": "2026-11-22"}, {"ma": "I64", "loai": "Cọc", "nhom": "Nhóm III", "t_cm": "5", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 4, "tinh_trang": "Đã bọc vỏ, đổ vữa (chờ trám vá)", "ngay_duc": "2026-11-22"}, {"ma": "I67", "loai": "Cọc", "nhom": "Nhóm II", "t_cm": "2", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-22"}, {"ma": "I69", "loai": "Cọc", "nhom": "Nhóm II", "t_cm": "2", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-25"}, {"ma": "I70", "loai": "Cọc", "nhom": "Nhóm II", "t_cm": "3", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-25"}, {"ma": "I72", "loai": "Cọc", "nhom": "Nhóm III", "t_cm": "5", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-25"}, {"ma": "I73", "loai": "Cọc", "nhom": "Nhóm III", "t_cm": "5", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-25"}, {"ma": "I75", "loai": "Cọc", "nhom": "Nhóm III", "t_cm": "5", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-26"}, {"ma": "I76", "loai": "Cọc", "nhom": "Nhóm III", "t_cm": "5", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-26"}, {"ma": "I79", "loai": "Cọc", "nhom": "Nhóm III", "t_cm": "5", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-26"}, {"ma": "I81", "loai": "Cọc", "nhom": "Nhóm III", "t_cm": "5", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-26"}, {"ma": "I82", "loai": "Cọc", "nhom": "Nhóm II", "t_cm": "3", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-26"}, {"ma": "I84", "loai": "Cọc", "nhom": "Nhóm II", "t_cm": "3", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-26"}, {"ma": "I87", "loai": "Cọc", "nhom": "Nhóm II", "t_cm": "2", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-26"}, {"ma": "I88", "loai": "Cọc", "nhom": "Nhóm III", "t_cm": "5", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-26"}, {"ma": "I90", "loai": "Cọc", "nhom": "Nhóm I", "t_cm": "", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-27"}, {"ma": "I-H-92", "loai": "Dầm", "nhom": "Nhóm I", "t_cm": "", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 0, "tinh_trang": "Chưa đục", "ngay_duc": ""}, {"ma": "I93", "loai": "Cọc", "nhom": "Nhóm II", "t_cm": "3", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-27"}, {"ma": "I-H-95", "loai": "Dầm", "nhom": "Nhóm II", "t_cm": "", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 0, "tinh_trang": "Chưa đục", "ngay_duc": ""}, {"ma": "I96", "loai": "Cọc", "nhom": "Nhóm II", "t_cm": "3", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-27"}, {"ma": "I-96", "loai": "Dầm", "nhom": "Nhóm I", "t_cm": "", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 0, "tinh_trang": "Chưa đục", "ngay_duc": ""}, {"ma": "I-84-85", "loai": "Dầm", "nhom": "Nhóm I", "t_cm": "", "khu_vuc": "Cầu chính", "nguon": "Thiết kế", "buoc": 0, "tinh_trang": "Chưa đục", "ngay_duc": ""}, {"ma": "G74", "loai": "Cọc", "nhom": "Không phân nhóm", "t_cm": "", "khu_vuc": "Cầu chính", "nguon": "Phát sinh ngoài thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-29"}, {"ma": "G77", "loai": "Cọc", "nhom": "Không phân nhóm", "t_cm": "", "khu_vuc": "Cầu chính", "nguon": "Phát sinh ngoài thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-29"}, {"ma": "D154", "loai": "Cọc", "nhom": "Không phân nhóm", "t_cm": "", "khu_vuc": "Bunke", "nguon": "Phát sinh ngoài thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-29"}, {"ma": "D155", "loai": "Cọc", "nhom": "Không phân nhóm", "t_cm": "", "khu_vuc": "Bunke", "nguon": "Phát sinh ngoài thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-29"}, {"ma": "E157", "loai": "Cọc", "nhom": "Không phân nhóm", "t_cm": "", "khu_vuc": "Bunke", "nguon": "Phát sinh ngoài thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-29"}, {"ma": "B157", "loai": "Cọc", "nhom": "Không phân nhóm", "t_cm": "", "khu_vuc": "Bunke", "nguon": "Phát sinh ngoài thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-29"}, {"ma": "A157", "loai": "Cọc", "nhom": "Không phân nhóm", "t_cm": "", "khu_vuc": "Bunke", "nguon": "Phát sinh ngoài thiết kế", "buoc": 3, "tinh_trang": "Đã lăn epoxy, xoa cát", "ngay_duc": "2026-11-29"}, {"ma": "H86", "loai": "Cọc", "nhom": "Không phân nhóm", "t_cm": "", "khu_vuc": "Cầu chính", "nguon": "Phát sinh ngoài thiết kế", "buoc": 1, "tinh_trang": "Đã đục", "ngay_duc": "2026-11-29"}, {"ma": "F51", "loai": "Cọc", "nhom": "Không phân nhóm", "t_cm": "", "khu_vuc": "Cầu chính", "nguon": "Phát sinh ngoài thiết kế", "buoc": 0, "tinh_trang": "Chưa đục", "ngay_duc": ""}, {"ma": "F58", "loai": "Cọc", "nhom": "Không phân nhóm", "t_cm": "", "khu_vuc": "Cầu chính", "nguon": "Phát sinh ngoài thiết kế", "buoc": 0, "tinh_trang": "Chưa đục", "ngay_duc": ""}, {"ma": "F63", "loai": "Cọc", "nhom": "Không phân nhóm", "t_cm": "", "khu_vuc": "Cầu chính", "nguon": "Phát sinh ngoài thiết kế", "buoc": 0, "tinh_trang": "Chưa đục", "ngay_duc": ""}, {"ma": "I54", "loai": "Cọc", "nhom": "Không phân nhóm", "t_cm": "", "khu_vuc": "Cầu chính", "nguon": "Phát sinh ngoài thiết kế", "buoc": 0, "tinh_trang": "Chưa đục", "ngay_duc": ""}, {"ma": "G53", "loai": "Cọc", "nhom": "Không phân nhóm", "t_cm": "", "khu_vuc": "Cầu chính", "nguon": "Phát sinh ngoài thiết kế", "buoc": 0, "tinh_trang": "Chưa đục", "ngay_duc": ""}, {"ma": "G56", "loai": "Cọc", "nhom": "Không phân nhóm", "t_cm": "", "khu_vuc": "Cầu chính", "nguon": "Phát sinh ngoài thiết kế", "buoc": 0, "tinh_trang": "Chưa đục", "ngay_duc": ""}, {"ma": "D158", "loai": "Cọc", "nhom": "Không phân nhóm", "t_cm": "", "khu_vuc": "Bunke", "nguon": "Phát sinh ngoài thiết kế", "buoc": 0, "tinh_trang": "Chưa đục", "ngay_duc": ""}, {"ma": "E158", "loai": "Cọc", "nhom": "Không phân nhóm", "t_cm": "", "khu_vuc": "Bunke", "nguon": "Phát sinh ngoài thiết kế", "buoc": 0, "tinh_trang": "Chưa đục", "ngay_duc": ""}, {"ma": "A158", "loai": "Cọc", "nhom": "Không phân nhóm", "t_cm": "", "khu_vuc": "Bunke", "nguon": "Phát sinh ngoài thiết kế", "buoc": 0, "tinh_trang": "Chưa đục", "ngay_duc": ""}, {"ma": "B158", "loai": "Cọc", "nhom": "Không phân nhóm", "t_cm": "", "khu_vuc": "Bunke", "nguon": "Phát sinh ngoài thiết kế", "buoc": 0, "tinh_trang": "Chưa đục", "ngay_duc": ""}, {"ma": "A156", "loai": "Cọc", "nhom": "Không phân nhóm", "t_cm": "", "khu_vuc": "Bunke", "nguon": "Phát sinh ngoài thiết kế", "buoc": 0, "tinh_trang": "Chưa đục", "ngay_duc": ""}];
-const SHEET_ID='1iNGqhFO9pOiI1bonv1xwJd6KA9c-5ouiHQ4qN7wF9QA', SHEET_NAME='Tiến độ';
-function cellStr(c){ if(!c) return ''; if(c.v!=null && typeof c.v==='string' && /^Date\(/.test(c.v)){ const m=c.v.match(/Date\((\d+),(\d+),(\d+)/); return `${m[1]}-${String(+m[2]+1).padStart(2,'0')}-${String(m[3]).padStart(2,'0')}`; }
-  if(c.f!=null) return String(c.f).trim(); return c.v==null?'':String(c.v).trim(); }
-function toIso(s){ if(!s) return ''; let m=s.match(/^(\d{4})-(\d{2})-(\d{2})/); if(m) return s.slice(0,10); m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/); if(m) return `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`; return ''; }
-function parseSheet(rows){
-  const out=[];
-  rows.forEach(r=>{ const [ma,loai,nhom,t,duc,tg,vs,ep,cn,,,,note,dv,tv]=r; if(!ma||!/^(Cọc|Dầm)$/.test(loai)) return;
-    const n=(note||'').toLowerCase();
-    let b=0; if(duc) b=1; if(tg||vs) b=2; if(ep||cn) b=3;
-    if(loai==='Cọc'){ if(dv||/đổ vữa/.test(n)) b=4; if(tv||(/trám vá/.test(n)&&!/chưa trám vá/.test(n))) b=5; }
-    else if(duc) b=1;
-    out.push({ma,loai,nhom:/phát sinh/.test(n)?'Không phân nhóm':(nhom||'Chưa xếp nhóm'),t_cm:t||'',khu_vuc:/^[A-E]/.test(ma)?'Bunke':'Cầu chính',nguon:/phát sinh/.test(n)?'Phát sinh ngoài thiết kế':'Thiết kế',buoc:b,ngay_duc:toIso(duc)});
+const $=id=>document.getElementById(id);
+const el=(t,a={},...k)=>{const e=document.createElement(t);for(const[x,y]of Object.entries(a)){if(x==='style')e.style.cssText=y;else if(x==='class')e.className=y;else e.setAttribute(x,y);}k.forEach(c=>e.append(c));return e;};
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const fd=s=>s?s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4):'';
+const nat=(a,b)=>a.ma.localeCompare(b.ma,'vi',{numeric:true});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const isoLocal=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const PAL=['#e2e8f0','#84b9f3','#6aabf1','#519ced','#338ced','#2370cd','#1757ac','#0e3d7e'];
+const PILE_LABELS=['Chưa thi công'].concat(STAGES['Cọc'].map(s=>s[1]));
+const groupOrder=g=>{const m=/Nhóm (I{1,3})/.exec(g);return m?m[1].length:g==='Không phân nhóm'?9:5;};
+let ITEMS=[];
+
+// trạng thái hiện tại: bước kế tiếp sau công tác xong cao nhất; đã qua bước sau thì coi như qua bước trước
+function stageState(it){
+  const sts=STAGES[it.loai];
+  const lastIdx=sts.reduce((m,[k],i)=>(it.st[k]&&it.st[k].done)?i:m,-1);
+  const workingIdx=sts.findIndex(([k])=>it.st[k]&&it.st[k].bd&&!it.st[k].done);
+  const doneAll=lastIdx===sts.length-1;
+  const curIdx=doneAll?-1:Math.min(sts.length-1,Math.max(lastIdx+1,workingIdx));
+  const started=lastIdx>=0||workingIdx>=0;
+  return {doneAll,cur:doneAll?null:sts[curIdx],curIdx,lastIdx,started,bucket:doneAll?7:started?Math.min(curIdx+1,7):0};
+}
+const statusText=it=>{const s=stageState(it);return s.doneAll?'Hoàn thành':s.started?'Đang thi công':'Chưa bắt đầu';};
+const currentStageText=it=>{const s=stageState(it);return s.doneAll?'—':stageName(it.loai,s.cur[0]);};
+const curValue=it=>{const s=stageState(it);return s.doneAll?it.loai+'|__done':it.loai+'|'+s.cur[0];};
+
+function renderSummary(){
+  const design=ITEMS.filter(i=>i.loai==='Cọc'&&i.nguon==='Thiết kế');
+  const beams=ITEMS.filter(i=>i.loai==='Dầm');
+  const extra=ITEMS.filter(i=>i.loai==='Cọc'&&i.nguon!=='Thiết kế');
+  const passed=(list,k)=>list.filter(i=>stageState(i).lastIdx>=stageIdx(i.loai,k)).length;
+  const kpis=$('kpis'); kpis.replaceChildren();
+  const add=(label,done,total,c,note)=>{
+    kpis.append(el('div',{class:'kpi',style:'--c:'+c},
+      el('div',{class:'l'},label),
+      Object.assign(el('div',{class:'v'}),{innerHTML:done+'<small> / '+total+'</small>'}),
+      el('div',{class:'bar'},el('i',{style:'width:'+pct(done,total)+'%'})),
+      el('div',{class:'n'},note)));
+  };
+  const n=design.length;
+  const duc=passed(design,'DUC'), vua=passed(design,'VUA'), tram=passed(design,'TRAMVA'), uv=passed(design,'UV');
+  add('Cọc thiết kế đã đục',duc,n,'#338ced','Còn '+(n-duc)+' cọc chưa đục');
+  add('Cọc thiết kế đã đổ vữa',vua,n,'#2370cd','Còn '+(n-vua)+' cọc chưa đổ vữa');
+  add('Cọc thiết kế trám vá xong',tram,n,'#1757ac','Còn '+(n-tram)+' cọc chưa trám vá');
+  add('Cọc thiết kế xong sơn UV (hoàn thành)',uv,n,'#0e3d7e',pct(uv,n)+'% · xong cả 7 bước');
+  const bd=passed(beams,'DUC');
+  add('Dầm đã đục',bd,beams.length,'#7c3aed','Còn '+(beams.length-bd)+' dầm chưa đục');
+  const ps=extra.filter(i=>stageState(i).started).length;
+  add('Cọc phát sinh đã thi công',ps,extra.length,'#db2777','Tính riêng · còn '+(extra.length-ps)+' cọc');
+  $('lead').innerHTML='Tiến độ cọc thiết kế (<b>'+n+'</b> cọc): đã đục <b>'+duc+'</b>, đã đổ vữa <b>'+vua+'</b>, trám vá xong <b>'+tram+'</b>, sơn UV xong <b>'+uv+'</b> (<b>'+pct(uv,n)+'%</b> hoàn thành). Dầm đã đục <b>'+bd+'/'+beams.length+'</b>. Cọc phát sinh ngoài thiết kế (tính riêng) đã thi công <b>'+ps+'/'+extra.length+'</b>.';
+}
+
+function renderStageBars(){
+  const box=$('stagebars'); box.replaceChildren();
+  const sections=[['Cọc thiết kế','Cọc',ITEMS.filter(i=>i.loai==='Cọc'&&i.nguon==='Thiết kế')],['Dầm','Dầm',ITEMS.filter(i=>i.loai==='Dầm')],['Cọc phát sinh','Cọc',ITEMS.filter(i=>i.loai==='Cọc'&&i.nguon!=='Thiết kế')]];
+  sections.forEach(([title,loai,list])=>{
+    const sts=STAGES[loai], wrap=el('div',{class:'stagebox'});
+    wrap.append(el('h3',{},title,el('small',{},list.length+' '+(loai==='Dầm'?'dầm':'cọc'))));
+    const steps=el('div',{class:'steps'});
+    sts.forEach(([k,name],i)=>{
+      let done=0,doing=0;
+      list.forEach(it=>{
+        if(sts.slice(i).some(([kk])=>it.st[kk]&&it.st[kk].done)){ done++; return; }
+        const s=it.st[k]; if(s&&s.bd&&!s.done) doing++;
+      });
+      const c=PAL[Math.min(i+1,7)], tr=el('div',{class:'track'});
+      if(done) tr.append(el('i',{class:'do',style:'width:'+pct(done,list.length)+'%;background:'+c}));
+      if(doing) tr.append(el('i',{class:'doing',style:'width:'+pct(doing,list.length)+'%;background:'+c}));
+      steps.append(el('div',{class:'row',title:name+': xong '+done+', đang làm '+doing+', chưa '+Math.max(0,list.length-done-doing)},
+        el('span',{},name), tr, el('span',{class:'num'},done+'/'+list.length+(doing?' · '+doing+' đang':''))));
+    });
+    wrap.append(steps); box.append(wrap);
   });
-  return out;
 }
-async function load(){
-  const url=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&headers=1&sheet=${encodeURIComponent(SHEET_NAME)}&range=A1:O1000&_=${Date.now()}`;
-  const txt=await (await fetch(url,{cache:'no-store'})).text();
-  const j=JSON.parse(txt.slice(txt.indexOf('{'),txt.lastIndexOf('}')+1));
-  if(j.status==='error') throw new Error('sheet');
-  const rows=j.table.rows.map(r=>Array.from({length:15},(_,i)=>cellStr(r.c[i])));
-  const d=parseSheet(rows); if(d.length<10) throw new Error('empty'); return d;
+
+function renderGroups(){
+  const design=ITEMS.filter(i=>i.loai==='Cọc'&&i.nguon==='Thiết kế');
+  const legend=$('legend'); legend.replaceChildren();
+  PILE_LABELS.forEach((l,i)=>legend.append(el('span',{},el('i',{class:'sw',style:'background:'+PAL[i]}),l)));
+  const stack=$('stack'); stack.replaceChildren();
+  const groups=[...new Set(design.map(i=>i.nhom||'Không phân nhóm'))].sort((a,b)=>groupOrder(a)-groupOrder(b)||a.localeCompare(b,'vi'));
+  groups.forEach(g=>{
+    const list=design.filter(i=>(i.nhom||'Không phân nhóm')===g), tr=el('div',{class:'track'});
+    for(let b=0;b<8;b++){
+      const v=list.filter(it=>stageState(it).bucket===b).length; if(!v) continue;
+      const wp=v/list.length*100;
+      tr.append(el('i',{style:'width:'+wp+'%;background:'+PAL[b]+';color:'+(b<=2?'#1f2937':'#fff'),title:g+' · '+PILE_LABELS[b]+': '+v+' cọc'},wp>=8?String(v):''));
+    }
+    stack.append(el('div',{class:'row'},el('b',{},g),tr,el('span',{class:'num'},list.length)));
+  });
+  if(!groups.length) stack.append(el('p',{class:'empty'},'Không có cọc thiết kế.'));
 }
-const badge=document.getElementById('badge');
-load().then(d=>{ const now=new Date(); badge.textContent=`Số liệu trực tiếp từ sổ tiến độ · tải lúc ${now.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})} ${now.toLocaleDateString('vi-VN')}`; render(d); })
- .catch(e=>{ badge.className='badge warn'; badge.textContent='Không tải được sổ tiến độ trực tiếp – đang hiển thị bản lưu đến hết 29/11/2026'; render(SNAP); });
 
-function render(D){
-const ST = {0:['Chưa thi công','var(--s0)','s0'],1:['Mới đục','var(--s1)','s1'],2:['Mới đục','var(--s1)','s1'],3:['Đã tẩy gỉ, epoxy, cát nhám','var(--s3)','s3'],4:['Bọc vỏ, đổ vữa – chờ trám vá','var(--s4)','s4'],5:['Trám vá xong','var(--s5)','s5']};
-const COL = {0:'#cbd5e1',1:'#f59e0b',2:'#f59e0b',3:'#3b82f6',4:'#8b5cf6',5:'#16a34a'};
-const allCoc = D.filter(r=>r.loai==='Cọc'), coc = allCoc.filter(r=>r.nguon==='Thiết kế'), psc = allCoc.filter(r=>r.nguon!=='Thiết kế'), dam = D.filter(r=>r.loai==='Dầm');
-const n = coc.length, ge = m => coc.filter(r=>r.buoc>=m).length;
-const duc=ge(1), ep=ge(3), dv=ge(4), tv=ge(5), ps=psc.filter(r=>r.buoc>=1).length, dd=dam.filter(r=>r.buoc>=1).length;
-const pct = (a,b)=>Math.round(a/b*100);
-const fd = s => s ? s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4) : '';
-const el = (t,a={},...k)=>{const e=document.createElement(t);for(const[x,y]of Object.entries(a)){if(x==='style')e.style.cssText=y;else if(x==='class')e.className=y;else e.setAttribute(x,y)}k.forEach(c=>e.append(c));return e};
-const nat = (a,b)=>a.ma.localeCompare(b.ma,'vi',{numeric:true});
-
-document.getElementById('lead').innerHTML =
- `Tính trên <b>${n}</b> cọc theo thiết kế: đã đục <b>${duc}</b> cọc (<b>${pct(duc,n)}%</b>), <b>${dv}</b> cọc đã bọc vỏ composite và đổ vữa, trong đó <b>${tv}</b> cọc đã trám vá cổ cọc xong. Dầm đã đục <b>${dd}/${dam.length}</b>. Cọc phát sinh ngoài thiết kế (tính riêng): đã thi công <b>${ps}/${psc.length}</b>.`;
-
-const K = document.getElementById('kpis');
-[['Cọc thiết kế đã đục',duc,n,'#f59e0b',`Còn ${n-duc} cọc chưa đục`],
- ['Đã tẩy gỉ, epoxy, cát nhám',ep,n,'#3b82f6','Sẵn sàng hoặc đã bọc vỏ'],
- ['Đã bọc vỏ, đổ vữa',dv,n,'#8b5cf6',`${dv-tv} cọc đang chờ trám vá`],
- ['Hoàn thiện đến trám vá',tv,n,'#16a34a',`${pct(tv,n)}% tổng số cọc`],
- ['Dầm đã đục',dd,dam.length,'#0f4c81','Chưa xử lý bề mặt, đổ vữa'],
- ['Cọc phát sinh đã thi công',ps,psc.length,'#db2777','Tính riêng, không phân nhóm']].forEach(([l,v,t,c,nt])=>{
-  K.append(el('div',{class:'kpi',style:`--c:${c}`}, el('div',{class:'l'},l), Object.assign(el('div',{class:'v'}),{innerHTML:`${v}<small> / ${t}</small>`}), el('div',{class:'bar'},el('i',{style:`width:${pct(v,t)}%`})), el('div',{class:'n'},nt)));
-});
-
-const S = document.getElementById('steps');
-[['Đục bê tông om vỡ',1,'#f59e0b'],['Tẩy gỉ, vệ sinh',2,'#0ea5e9'],['Epoxy, cát nhám',3,'#3b82f6'],['Bọc vỏ, đổ vữa',4,'#8b5cf6'],['Trám vá cổ cọc',5,'#16a34a']].forEach(([l,m,c])=>{
-  const v=ge(m); S.append(el('div',{class:'row'}, el('span',{},l), el('div',{class:'track'},el('i',{style:`width:${pct(v,n)}%;background:${c}`})), el('span',{class:'num'},`${v}/${n} · ${pct(v,n)}%`)));
-});
-
-{const P=document.getElementById('psteps'), m=psc.length;
-[['Đã đục bê tông om vỡ',1,'#f59e0b'],['Đã tẩy gỉ, epoxy, cát nhám',3,'#3b82f6'],['Bọc vỏ, đổ vữa',4,'#8b5cf6'],['Trám vá cổ cọc',5,'#16a34a']].forEach(([l,k,c])=>{const v=psc.filter(r=>r.buoc>=k).length;P.append(el('div',{class:'row'},el('span',{},l),el('div',{class:'track'},el('i',{style:`width:${m?v/m*100:0}%;background:${c}`})),el('span',{class:'num'},`${v}/${m}`)));});}
-const LEG=[[5,'Đã đổ vữa, trám vá xong'],[4,'Đã đổ vữa, chờ trám vá'],[3,'Đã epoxy, cát nhám (chờ bọc vỏ)'],[1,'Mới đục'],[0,'Chưa thi công']];
-['legend','legend2'].forEach(id=>{const L=document.getElementById(id);LEG.forEach(([s,l])=>L.append(el('span',{},el('i',{class:'sw',style:`background:${COL[s]}`}),l)));});
-const SK=document.getElementById('stack');
-['Nhóm I','Nhóm II','Nhóm III'].forEach(g=>{
-  const x=coc.filter(r=>r.nhom===g); if(!x.length) return;
-  const tr=el('div',{class:'track'});
-  LEG.forEach(([s])=>{const v=x.filter(r=>(s===1?(r.buoc===1||r.buoc===2):r.buoc===s)).length; if(v) tr.append(Object.assign(el('i',{class:'s'+s,style:`width:${v/x.length*100}%;background:${COL[s]}`,title:`${g}: ${v} cọc`}),{textContent:v}));});
-  SK.append(el('div',{class:'row'},el('b',{},g),tr,el('span',{class:'num'},x.length)));
-});
-
-// map
-(function(){
-  const main=allCoc.filter(r=>/^[FGHIK]\d+$/.test(r.ma)), bk=allCoc.filter(r=>/^[ABCDE]\d+$/.test(r.ma));
+function renderMap(){
+  const piles=ITEMS.filter(i=>i.loai==='Cọc');
+  const main=piles.filter(r=>/^[FGHIK]\d+$/.test(r.ma)), bk=piles.filter(r=>/^[ABCDE]\d+$/.test(r.ma));
   const rowsM=['K','I','H','G','F'], rowsB=['E','D','C','B','A'];
-  const node=(r,x,y)=>{const ps=r.nguon!=='Thiết kế';const t=`${r.ma} · ${r.nhom}${r.t_cm?' · t='+r.t_cm+' cm':''} · ${ST[r.buoc][0]}${r.ngay_duc?' · đục '+fd(r.ngay_duc):''}${ps?' · phát sinh':''}`;
-    return `<g><title>${t}</title><rect x="${x-15}" y="${y-11}" width="30" height="22" rx="5" fill="${COL[r.buoc]}" stroke="${ps?'#111':'#fff'}" stroke-width="${ps?1.6:1}" ${ps?'stroke-dasharray="3 2"':''}/><text x="${x}" y="${y+4}" text-anchor="middle" fill="${r.buoc===0?'#334155':'#fff'}" font-size="10" font-weight="700">${r.ma}</text></g>`;};
-  const x0=50, dx=36, segs=[[49,72],[73,96]], H=230;
-  const W=x0+23*dx+30;
-  let s=`<svg viewBox="0 0 ${W} ${2*H+5*44+70}" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="11">`;
-  segs.forEach(([a0,a1],k)=>{const oy=k*H;
-    s+=`<text x="${x0}" y="${oy+16}" font-weight="700" fill="#0f4c81" font-size="13">CẦU CHÍNH – trục ${a0} đến ${a1}</text>`;
-    rowsM.forEach((rw,i)=>{const y=oy+42+i*36; s+=`<line x1="${x0-10}" x2="${W-10}" y1="${y}" y2="${y}" stroke="#e5e7eb" stroke-width="2"/><text x="${x0-34}" y="${y+4}" font-weight="700" fill="#334155">${rw}</text>`;});
-    for(let a=a0;a<=a1;a++){const x=x0+(a-a0)*dx; if((a-49)%3===0) s+=`<line x1="${x}" x2="${x}" y1="${oy+30}" y2="${oy+196}" stroke="#eef2f7"/>`; s+=`<text x="${x}" y="${oy+212}" text-anchor="middle" fill="#94a3b8" font-size="10">${a}</text>`;}
+  const legend=$('legend2'); legend.replaceChildren();
+  PILE_LABELS.forEach((l,i)=>legend.append(el('span',{},el('i',{class:'sw',style:'background:'+PAL[i]}),l)));
+  const node=(r,x,y)=>{
+    const s=stageState(r), ps=r.nguon!=='Thiết kế';
+    const t=r.ma+' · '+(r.nhom||'')+(r.t?' · t='+r.t+' cm':'')+' · '+(s.doneAll?'Hoàn thành':s.started?'Hiện tại: '+stageName(r.loai,s.cur[0]):'Chưa thi công')+(r.lastDate?' · cập nhật '+fd(r.lastDate):'')+(ps?' · phát sinh':'');
+    return '<g><title>'+esc(t)+'</title><rect x="'+(x-15)+'" y="'+(y-11)+'" width="30" height="22" rx="5" fill="'+PAL[s.bucket]+'" stroke="'+(ps?'#111':'#fff')+'" stroke-width="'+(ps?1.6:1)+'" '+(ps?'stroke-dasharray="3 2"':'')+'/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" fill="'+(s.bucket<=2?'#1f2937':'#fff')+'" font-size="10" font-weight="700">'+esc(r.ma)+'</text></g>';
+  };
+  const x0=50, dx=36, segs=[[49,72],[73,96]], H=230, W=x0+23*dx+30;
+  let s='<svg viewBox="0 0 '+W+' '+(2*H+5*44+70)+'" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="11">';
+  segs.forEach(([a0,a1],k)=>{
+    const oy=k*H;
+    s+='<text x="'+x0+'" y="'+(oy+16)+'" font-weight="700" fill="#0f4c81" font-size="13">CẦU CHÍNH – trục '+a0+' đến '+a1+'</text>';
+    rowsM.forEach((rw,i)=>{
+      const y=oy+42+i*36;
+      s+='<line x1="'+(x0-10)+'" x2="'+(W-10)+'" y1="'+y+'" y2="'+y+'" stroke="#e5e7eb" stroke-width="2"/><text x="'+(x0-34)+'" y="'+(y+4)+'" font-weight="700" fill="#334155">'+rw+'</text>';
+    });
+    for(let a=a0;a<=a1;a++){
+      const x=x0+(a-a0)*dx;
+      if((a-49)%3===0) s+='<line x1="'+x+'" x2="'+x+'" y1="'+(oy+30)+'" y2="'+(oy+196)+'" stroke="#eef2f7"/>';
+      s+='<text x="'+x+'" y="'+(oy+212)+'" text-anchor="middle" fill="#94a3b8" font-size="10">'+a+'</text>';
+    }
     main.forEach(r=>{const a=+r.ma.slice(1); if(a<a0||a>a1) return; s+=node(r,x0+(a-a0)*dx,oy+42+rowsM.indexOf(r.ma[0])*36);});
   });
   const by0=2*H+30, bx0=x0+15, bdx=60;
-  s+=`<text x="${x0}" y="${by0-8}" font-weight="700" fill="#0f4c81" font-size="13">BUNKE – trục 152 đến 158</text>`;
-  rowsB.forEach((rw,i)=>{const y=by0+20+i*40; s+=`<line x1="${x0-10}" x2="${bx0+6*bdx+30}" y1="${y}" y2="${y}" stroke="#e5e7eb" stroke-width="2"/><text x="${x0-34}" y="${y+4}" font-weight="700" fill="#334155">${rw}</text>`;});
-  for(let a=152;a<=158;a++) s+=`<text x="${bx0+(a-152)*bdx}" y="${by0+5*40+12}" text-anchor="middle" fill="#94a3b8" font-size="10">${a}</text>`;
+  s+='<text x="'+x0+'" y="'+(by0-8)+'" font-weight="700" fill="#0f4c81" font-size="13">BUNKE – trục 152 đến 158</text>';
+  rowsB.forEach((rw,i)=>{
+    const y=by0+20+i*40;
+    s+='<line x1="'+(x0-10)+'" x2="'+(bx0+6*bdx+30)+'" y1="'+y+'" y2="'+y+'" stroke="#e5e7eb" stroke-width="2"/><text x="'+(x0-34)+'" y="'+(y+4)+'" font-weight="700" fill="#334155">'+rw+'</text>';
+  });
+  for(let a=152;a<=158;a++) s+='<text x="'+(bx0+(a-152)*bdx)+'" y="'+(by0+5*40+12)+'" text-anchor="middle" fill="#94a3b8" font-size="10">'+a+'</text>';
   bk.forEach(r=>{s+=node(r,bx0+(+r.ma.slice(1)-152)*bdx,by0+20+rowsB.indexOf(r.ma[0])*40);});
-  s+='</svg>'; document.getElementById('map').innerHTML=s;
-})();
-
-// by date
-(function(){const m=new Map();coc.filter(r=>r.buoc>=1).forEach(r=>{const k=r.ngay_duc||'';m.set(k,(m.get(k)||0)+1)});
- const arr=[...m.entries()].sort((a,b)=>a[0]===''?1:b[0]===''?-1:a[0]<b[0]?-1:1), mx=Math.max(...arr.map(x=>x[1]));
- const C=document.getElementById('cols'), X=document.getElementById('xl');
- arr.forEach(([k,v])=>{C.append(el('div',{class:'c'},el('b',{},v),el('i',{class:k?'':'unk',style:`height:${v/mx*85}%`,title:`${k?fd(k):'Chưa rõ ngày'}: ${v} cọc`})));X.append(el('span',{},k?fd(k).slice(0,5):'Chưa rõ'));});})();
-
-const pill=s=>el('span',{class:'pill '+ST[s][2],style:`background:${COL[s]}`},ST[s][0]);
-const TD=document.getElementById('tdam');
-dam.sort((a,b)=>b.buoc-a.buoc).forEach(r=>TD.append(el('tr',{},el('td',{},el('b',{},r.ma)),el('td',{},r.khu_vuc),el('td',{},r.nhom),el('td',{},el('span',{class:'pill '+(r.buoc?'s1':'s0'),style:`background:${COL[r.buoc?1:0]}`},r.buoc?'Đã đục':'Chưa đục')),el('td',{},fd(r.ngay_duc)))));
-
-function chipGroups(G,coc){
-[[5,'Hoàn thiện đến trám vá cổ cọc'],[4,'Đã bọc vỏ, đổ vữa – chờ trám vá'],[3,'Đã tẩy gỉ, vệ sinh, lăn epoxy, xoa cát – chờ bọc vỏ'],[1,'Mới đục'],[0,'Chưa thi công']].forEach(([s,l])=>{
-  const x=coc.filter(r=>s===1?(r.buoc===1||r.buoc===2):r.buoc===s).sort(nat); if(!x.length) return;
-  const ch=el('div',{class:'chips'}); x.forEach(r=>ch.append(el('span',{class:'chip'+(''),style:`background:${COL[s]};${s===0?'color:#334155':''}`,title:r.nhom},r.ma)));
-  G.append(el('div',{class:'grp'},el('h3',{},el('i',{class:'sw',style:`background:${COL[s]}`}),`${l} (${x.length} cọc)`),ch));
-});
+  s+='</svg>';
+  $('map').innerHTML=s;
 }
-chipGroups(document.getElementById('groups'),coc); chipGroups(document.getElementById('pgroups'),psc);
 
-const fs=document.getElementById('fs'); [5,4,3,1,0].forEach(s=>fs.append(el('option',{value:s},ST[s][0])));
-function drawT(){const q=document.getElementById('q').value.trim().toUpperCase(),k=document.getElementById('fk').value,g=document.getElementById('fn').value,sv=fs.value;
-  const T=document.getElementById('tcoc'); T.replaceChildren();
-  allCoc.filter(r=>(!q||r.ma.toUpperCase().includes(q))&&(!k||r.khu_vuc===k)&&(!g||r.nhom===g)&&(sv===''||(sv==='1'?(r.buoc===1||r.buoc===2):r.buoc==+sv)))
-   .sort((a,b)=>b.buoc-a.buoc||nat(a,b)).forEach(r=>T.append(el('tr',{},el('td',{},el('b',{},r.ma)),el('td',{},r.khu_vuc),el('td',{},r.nhom),el('td',{class:'r'},r.t_cm||''),el('td',{},r.nguon),el('td',{},pill(r.buoc)),el('td',{},fd(r.ngay_duc)))));}
-['q','fk','fn','fs'].forEach(i=>document.getElementById(i).addEventListener('input',drawT)); drawT();
+function renderHeat(){
+  const box=$('heat'); box.replaceChildren();
+  const days=[], now=new Date();
+  for(let i=13;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i);days.push(isoLocal(d));}
+  const table=(title,loai,list)=>{
+    box.append(el('h3',{class:'heat-t'},title));
+    const tbl=el('table'), hr=el('tr');
+    hr.append(el('th',{},'Công tác'));
+    days.forEach(d=>hr.append(el('th',{},d.slice(8,10)+'/'+d.slice(5,7))));
+    const thead=el('thead'); thead.append(hr); tbl.append(thead);
+    const rows=STAGES[loai].map(([k,name])=>({name,cells:days.map(d=>{const codes=[];list.forEach(it=>{const s=it.st[k];if(s&&s.done&&s.xong===d)codes.push(it.ma+(it.nguon!=='Thiết kế'?'*':''));});return codes;})}));
+    const max=Math.max(1,...rows.map(r=>Math.max(...r.cells.map(c=>c.length))));
+    const tbody=el('tbody');
+    rows.forEach(r=>{
+      const tr=el('tr'); tr.append(el('th',{},r.name));
+      r.cells.forEach((codes,i)=>{
+        const n=codes.length, ratio=n/max, a={class:n?'':'z',style:n?'background:rgba(23,112,205,'+(0.12+0.62*ratio).toFixed(2)+');color:'+(ratio>0.5?'#fff':'#1f2937'):''};
+        if(n) a.title=fd(days[i])+' · '+r.name+': '+n+' mã\n'+codes.join(', ');
+        tr.append(el('td',a,n?String(n):''));
+      });
+      tbody.append(tr);
+    });
+    tbl.append(tbody);
+    const hw=el('div',{class:'heat'}); hw.append(tbl); box.append(hw);
+  };
+  table('Cọc (thiết kế + phát sinh)','Cọc',ITEMS.filter(i=>i.loai==='Cọc'));
+  table('Dầm','Dầm',ITEMS.filter(i=>i.loai==='Dầm'));
 }
+
+function renderWorkLists(){
+  const doing=new Map(), wait=new Map();
+  ITEMS.forEach(it=>{
+    STAGES[it.loai].forEach(([k,name])=>{
+      const s=it.st[k]; if(!s) return;
+      const key=it.loai+'|'+k, add=(map)=>{
+        if(!map.has(key)) map.set(key,{loai:it.loai,k,name,list:[]});
+        map.get(key).list.push(it);
+      };
+      if(s.bd&&!s.done) add(doing);
+      if(s.done&&!s.bbnt) add(wait);
+    });
+  });
+  const draw=(map,box)=>{
+    box.replaceChildren();
+    if(!map.size){ box.append(el('p',{class:'empty'},'Không có.')); return; }
+    [...map.values()].sort((a,b)=>(a.loai==='Cọc'?0:1)-(b.loai==='Cọc'?0:1)||stageIdx(a.loai,a.k)-stageIdx(b.loai,b.k)).forEach(g=>{
+      const chips=el('div',{class:'chips'});
+      g.list.sort(nat).forEach(it=>chips.append(el('span',{class:'chip'+(it.nguon!=='Thiết kế'?' ps':''),title:it.ma+' · '+(it.nhom||'')+' · '+statusText(it)+(it.lastDate?' · cập nhật '+fd(it.lastDate):'')},it.ma)));
+      box.append(el('div',{class:'grp'},el('h3',{},el('i',{class:'sw',style:'background:'+PAL[Math.min(stageIdx(g.loai,g.k)+1,7)]}),g.loai+' · '+g.name+' ('+g.list.length+')'),chips));
+    });
+  };
+  draw(doing,$('doing')); draw(wait,$('waitnt'));
+}
+
+function renderTable(){
+  const all=ITEMS.slice().sort((a,b)=>(a.loai==='Cọc'?0:1)-(b.loai==='Cọc'?0:1)||(a.nguon==='Thiết kế'?0:1)-(b.nguon==='Thiết kế'?0:1)||nat(a,b));
+  const fn=$('fn'), fc=$('fc');
+  [...new Set(ITEMS.map(i=>i.nhom||'Không phân nhóm'))].sort((a,b)=>groupOrder(a)-groupOrder(b)||a.localeCompare(b,'vi'))
+    .forEach(g=>fn.append(el('option',{value:g},g)));
+  const vals=new Set();
+  ITEMS.forEach(it=>vals.add(curValue(it)));
+  [...vals].sort((a,b)=>{
+    const [la,ca]=a.split('|'), [lb,cb]=b.split('|');
+    return (la==='Cọc'?0:1)-(lb==='Cọc'?0:1)||(ca==='__done'?999:stageIdx(la,ca))-(cb==='__done'?999:stageIdx(lb,cb));
+  }).forEach(v=>{const [l,c]=v.split('|');fc.append(el('option',{value:v},l+' · '+(c==='__done'?'Hoàn thành':stageName(l,c))));});
+  const draw=()=>{
+    const q=$('q').value.trim().toUpperCase(), fl=$('fl').value, fk=$('fk').value, fnv=$('fn').value, fcv=$('fc').value;
+    const tb=$('tcoc'); tb.replaceChildren();
+    const rows=all.filter(it=>(!q||it.ma.toUpperCase().includes(q))&&(!fl||it.loai===fl)&&(!fk||it.khu===fk)&&(!fnv||(it.nhom||'Không phân nhóm')===fnv)&&(!fcv||curValue(it)===fcv));
+    rows.forEach(it=>{
+      const s=stageState(it), st=STAGES[it.loai], stepsDone=s.lastIdx+1;
+      const tinh=s.doneAll?'Hoàn thành':s.started?'Đang thi công ('+stepsDone+'/'+st.length+')':'Chưa bắt đầu';
+      tb.append(el('tr',{},
+        el('td',{},el('b',{},it.ma)), el('td',{},it.loai), el('td',{},it.khu), el('td',{},it.nhom||''),
+        el('td',{class:'r'},it.t||''), el('td',{},it.nguon), el('td',{},currentStageText(it)),
+        el('td',{},tinh), el('td',{},it.lastDate?fd(it.lastDate):'—')));
+    });
+    $('tcount').textContent=rows.length+'/'+all.length+' cấu kiện';
+  };
+  $('q').addEventListener('input',draw);
+  ['fl','fk','fn','fc'].forEach(id=>$(id).addEventListener('change',draw));
+  draw();
+}
+
+function renderProc(){
+  const box=$('proc'); box.replaceChildren();
+  ['Cọc','Dầm'].forEach(loai=>{
+    const ol=el('ol');
+    STAGES[loai].forEach(([k,name])=>ol.append(el('li',{},name)));
+    box.append(el('p',{},el('b',{},'Quy trình '+loai.toLowerCase()+' ('+STAGES[loai].length+' công tác):')),ol);
+  });
+}
+
+function renderAll(){
+  renderSummary(); renderStageBars(); renderGroups(); renderMap(); renderHeat(); renderWorkLists(); renderTable(); renderProc();
+}
+
+async function start(){
+  let data=null, source='none';
+  try{
+    data=await loadAll();
+    if(!data.items.length) throw new Error('Danh mục trống');
+    source='live';
+  }catch(e){
+    try{ data=await (await fetch('data/snapshot.json',{cache:'no-store'})).json(); source='snapshot'; }
+    catch(e2){ data={cfg:{},items:[],log:[]}; }
+  }
+  const cfg=data.cfg||{};
+  const title=cfg['Tên công trình']||'Báo cáo tiến độ thi công – Phân đoạn 2';
+  $('title').textContent=title;
+  document.title=title.replace(/^Báo cáo tiến độ thi công – /,'Báo cáo tiến độ ')+' – Cảng DAP';
+  $('desc').textContent=cfg['Mô tả']||'';
+  $('btn-nhap').href='nhap.html'+location.search;
+  $('btn-xls').href='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/export?format=xlsx';
+  if(source!=='none') ITEMS=derive(data.items,data.log||[]);
+  const now=new Date(), when=now.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})+' '+now.toLocaleDateString('vi-VN');
+  if(source==='live') $('badge').textContent='Số liệu trực tiếp từ sổ tiến độ · tải lúc '+when;
+  else if(source==='snapshot'){ $('badge').className='badge warn'; $('badge').textContent='Không đọc được sổ tiến độ – hiển thị bản lưu data/snapshot.json'; }
+  else { $('badge').className='badge warn'; $('badge').textContent='Không tải được số liệu (sổ tiến độ và data/snapshot.json)'; }
+  renderAll();
+}
+start();
 </script>
 </body>
 </html>
