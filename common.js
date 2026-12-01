@@ -11,6 +11,30 @@ const STAGES = {
 const stageName = (loai, k) => (STAGES[loai].find(s => s[0] === k) || [k, k])[1];
 const stageIdx = (loai, k) => STAGES[loai].findIndex(s => s[0] === k);
 
+// Đủ điều kiện ghi công tác ct: bước trước đã xong (hoặc đã qua bước sau) và bước này chưa xong.
+function stageEligible(it, ct) {
+  const sts = STAGES[it.loai] || [];
+  const i = stageIdx(it.loai, ct);
+  if (i < 0) return false;
+  const last = sts.reduce((m, [k], j) => (it.st && it.st[k] && it.st[k].done ? j : m), -1);
+  return last === i - 1;
+}
+
+// Vị trí trên sơ đồ mặt bằng. Cọc: {row, num}. Dầm: 2 đầu {r1,c1,r2,c2}; null nếu không đủ 2 đầu.
+function pilePos(ma) {
+  const m = /^([A-K])(\d{1,3})$/.exec(String(ma).toUpperCase());
+  return m ? { row: m[1], num: +m[2] } : null;
+}
+function beamPos(ma) {
+  const m = /^([A-K])-?([A-K])?-(\d{1,3})(?:-(\d{1,3}))?$/.exec(String(ma).toUpperCase());
+  if (!m) return null;
+  const [, r1, r2, n1, n2] = m;
+  if (!n2 && !r2) return null;
+  const c1 = +n1;
+  if (!r2) return { r1, c1, r2: r1, c2: +n2 };
+  return { r1, c1, r2, c2: n2 ? +n2 : c1 };
+}
+
 // ---------- đọc Google Sheet ----------
 const DEFAULT_SHEET = '1iNGqhFO9pOiI1bonv1xwJd6KA9c-5ouiHQ4qN7wF9QA';
 const SHEET_ID = (typeof location !== 'undefined' && new URLSearchParams(location.search).get('sheet')) || DEFAULT_SHEET;
@@ -200,4 +224,4 @@ function parseMessage(text, items, today) {
   return { date, rows, warnings };
 }
 
-if (typeof module !== 'undefined') module.exports = { STAGES, parseMessage, derive, tokenize, norm, toIso, findKeywords, stageName, stageIdx, loadAll };
+if (typeof module !== 'undefined') module.exports = { STAGES, parseMessage, derive, tokenize, norm, toIso, findKeywords, stageName, stageIdx, stageEligible, pilePos, beamPos, loadAll };

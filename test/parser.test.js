@@ -1,6 +1,6 @@
 // Test bộ đọc tin trong common.js. Chạy: node test/parser.test.js
 const assert = require('node:assert/strict');
-const { STAGES, parseMessage, derive } = require('../common.js');
+const { STAGES, parseMessage, derive, stageEligible, beamPos } = require('../common.js');
 
 const TODAY = '2026-11-30';
 const catalog = [
@@ -123,6 +123,21 @@ test('Xong mà chưa có Bắt đầu thì BĐ = ngày xong', () => {
   assert.equal(i55.st.DUC.bd, '2026-11-25');
   assert.equal(i55.st.DUC.xong, '2026-11-25');
   assert.equal(i55.buoc, 1);
+});
+
+test('stageEligible: bước trước xong, bước này chưa xong', () => {
+  const i49 = items.find(it => it.ma === 'I49');
+  assert.equal(stageEligible(i49, 'DUC'), false);   // đã xong
+  assert.equal(stageEligible(i49, 'EPOXY'), true);  // bước trước (DUC) xong
+  assert.equal(stageEligible(i49, 'BOCVO'), false); // EPOXY chưa xong
+  const i51 = items.find(it => it.ma === 'I51');
+  assert.equal(stageEligible(i51, 'DUC'), true);    // đang làm, chưa xong
+});
+
+test('beamPos: thanh dầm nối 2 vị trí cọc', () => {
+  assert.deepEqual(beamPos('F-66-67'), { r1: 'F', c1: 66, r2: 'F', c2: 67 });
+  assert.deepEqual(beamPos('A-B-153'), { r1: 'A', c1: 153, r2: 'B', c2: 153 });
+  assert.equal(beamPos('F-66'), null);
 });
 
 test('STAGES đủ 7 công tác cọc và 9 công tác dầm', () => {

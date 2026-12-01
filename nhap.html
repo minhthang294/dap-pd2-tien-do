@@ -59,6 +59,22 @@ input:not([type=checkbox]):focus,textarea:focus{outline:2px solid #93c5fd;border
 .recent-item:last-child{border-bottom:0}
 .undo{flex:0 0 auto;border:1.5px solid #fecaca;background:#fff;color:#b91c1c;border-radius:9px;padding:8px 13px;font:inherit;font-size:15px;font-weight:600;min-height:40px;cursor:pointer}
 .undo:disabled{opacity:.5}
+.tabs{display:flex;gap:4px;background:#e2e8f0;border-radius:12px;padding:4px;margin-bottom:14px}
+.tabs button{flex:1;min-width:0;min-height:46px;border:0;border-radius:9px;background:transparent;font:inherit;font-size:16px;font-weight:700;color:#475569;cursor:pointer}
+.tabs button.on{background:#fff;color:var(--brand);box-shadow:0 1px 4px rgba(15,76,129,.16)}
+.stages{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.stages button{min-height:46px;border:1.5px solid #cbd5e1;background:#fff;border-radius:10px;padding:6px 9px;font:inherit;font-size:14.5px;font-weight:600;line-height:1.25;text-align:left;color:#334155;cursor:pointer}
+.stages button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.diagram{overflow-x:auto;border:1px solid var(--line);border-radius:12px;padding:6px;background:#fff;margin-top:4px}
+.diagram svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.diagram .lbl{cursor:pointer}
+.diagram .node,.diagram .miss,.diagram .beam{user-select:none;-webkit-user-select:none}
+.mapinfo{min-height:20px;margin-top:6px;color:var(--brand);font-weight:600}
+.mapfoot{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:2px}
+.selinfo{font-size:13.5px;font-weight:700;color:var(--brand);white-space:nowrap}
+@media(min-width:640px){.stages{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:768px){#segTabs{display:none}.diagram svg{width:auto;height:auto;max-width:none;margin:0 auto}}
+@media(min-width:1024px){.wrap{max-width:1240px}}
 h2{font-size:18px;margin:0 0 4px;color:var(--brand)}
 footer{padding:0 0 28px;text-align:center;font-size:14px}
 footer a{color:var(--brand)}
@@ -87,16 +103,58 @@ footer a{color:var(--brand)}
     <label class="field"><span>Ngày</span>
       <input id="ngay" type="date">
     </label>
-    <label class="field"><span>Tin nhập</span>
-      <textarea id="msg" placeholder="Ví dụ: đục I49, 51, 55&#10;bọc vỏ F54 F55, đổ vữa G50&#10;nghiệm thu bọc vỏ NT-31 F54, F55"></textarea>
-    </label>
-    <p class="hint">Viết <b>công tác trước, mã sau</b>. Công tác: đục, lăn keo, bọc vỏ, đổ vữa, trám vá, dán sợi, sơn UV, nghiệm thu.
-      Thêm <b>bắt đầu</b> nếu mới làm; không ghi thì hiểu là <b>xong</b>. Có thể ghi ngày: <b>ngày 28/11 …</b></p>
+
+    <div class="tabs" id="modeTabs" role="tablist">
+      <button type="button" data-mode="map" class="on">Sơ đồ</button>
+      <button type="button" data-mode="text">Gõ tin</button>
+    </div>
+
+    <div id="mapPanel">
+      <div class="field"><span>Loại cấu kiện</span>
+        <div class="seg" id="loaiSeg">
+          <button type="button" data-loai="Cọc" class="on">Cọc</button>
+          <button type="button" data-loai="Dầm">Dầm</button>
+        </div>
+      </div>
+      <div class="field"><span>Công tác</span>
+        <div class="stages" id="stageBtns"></div>
+      </div>
+      <div class="field"><span>Trạng thái</span>
+        <div class="seg" id="statusSeg">
+          <button type="button" data-tt="Bắt đầu">Đang làm</button>
+          <button type="button" data-tt="Xong" class="on">Xong</button>
+          <button type="button" data-tt="Nghiệm thu">Nghiệm thu</button>
+        </div>
+      </div>
+      <label class="field hidden" id="bbntField"><span>Số BBNT</span>
+        <input id="bbnt" placeholder="Ví dụ NT-31" autocomplete="off">
+      </label>
+      <div class="seg" id="segTabs">
+        <button type="button" data-seg="0" class="on">Trục 49–72</button>
+        <button type="button" data-seg="1">73–96</button>
+        <button type="button" data-seg="2">Bunke</button>
+      </div>
+      <div id="diagram" class="diagram"></div>
+      <div id="mapInfo" class="small mapinfo"></div>
+      <div class="mapfoot">
+        <span class="small">Chạm ô để chọn nhiều mã (ô mờ vẫn chọn được, sẽ cảnh báo vàng); chạm tên hàng / số trục để chọn cả dãy; nhấn giữ để xem thông tin; gạt Dầm để chạm thanh dầm.</span>
+        <button type="button" id="clearSel" class="restore">Bỏ chọn hết</button>
+      </div>
+    </div>
+
+    <div id="textPanel" class="hidden">
+      <label class="field"><span>Tin nhập</span>
+        <textarea id="msg" placeholder="Ví dụ: đục I49, 51, 55&#10;bọc vỏ F54 F55, đổ vữa G50&#10;nghiệm thu bọc vỏ NT-31 F54, F55"></textarea>
+      </label>
+      <p class="hint">Viết <b>công tác trước, mã sau</b>. Công tác: đục, lăn keo, bọc vỏ, đổ vữa, trám vá, dán sợi, sơn UV, nghiệm thu.
+        Thêm <b>bắt đầu</b> nếu mới làm; không ghi thì hiểu là <b>xong</b>. Có thể ghi ngày: <b>ngày 28/11 …</b></p>
+    </div>
     <div id="preview"></div>
   </section>
 
   <div id="status" class="status hidden" role="status" aria-live="polite"></div>
   <div class="savebar">
+    <span id="selInfo" class="selinfo">Đã chọn 0 · Lưu 0 dòng</span>
     <span id="queueInfo" class="queue hidden"></span>
     <button id="save" class="save" disabled>Lưu</button>
   </div>
@@ -122,6 +180,20 @@ footer a{color:var(--brand)}
   const ttOverride = new Map();   // loai|ct -> 'Bắt đầu' | 'Xong'
   const removed = new Set();      // ma|ct
   const confirmed = new Set();    // ma|loai của mã lạ đã xác nhận
+
+  // ---------- sơ đồ ----------
+  const PAL = ['#e2e8f0', '#84b9f3', '#6aabf1', '#519ced', '#338ced', '#2370cd', '#1757ac', '#0e3d7e'];
+  const MAP_MAIN_ROWS = ['F', 'G', 'H', 'I', 'K'];
+  const MAP_BUNKE_ROWS = ['A', 'B', 'C', 'D', 'E'];
+  const MAP_BUNKE_AXES = [152, 153, 154, 155, 156, 157, 158];
+  const mapSel = new Set();       // mã đang chọn trên sơ đồ
+  let mode = 'map', mapLoai = 'Cọc', mapCt = STAGES['Cọc'][0][0], mapStatus = 'Xong', mapSeg = 0;
+  try {
+    const savedLoai = localStorage.getItem('nhap_map_loai');
+    if (STAGES[savedLoai]) mapLoai = savedLoai;
+    const savedCt = localStorage.getItem('nhap_map_ct_' + mapLoai);
+    if (STAGES[mapLoai].some(s => s[0] === savedCt)) mapCt = savedCt;
+  } catch (e) {}
 
   const groupKey = r => r.loai + '|' + r.ct;
   const rowKey = r => r.ma + '|' + r.ct;
@@ -168,7 +240,8 @@ footer a{color:var(--brand)}
       $('loadErr').classList.add('hidden');
       $('msg').disabled = false;
       renderRecent(d.log || []);
-      parseNow();
+      refreshParsed();
+      renderDiagram();
     } catch (e) {
       $('loadErr').textContent = 'Không đọc được Google Sheet. Kiểm tra quyền chia sẻ hoặc ?sheet=. ' + e.message;
       $('loadErr').classList.remove('hidden');
@@ -188,15 +261,312 @@ footer a{color:var(--brand)}
     if (!latest.length) { $('recent').innerHTML = '<p class="small">Chưa có lần nhập nào.</p>'; return; }
     $('recent').innerHTML = latest.map(g => {
       const codes = [...new Set(g.rows.map(r => r.ma))];
+      const legacy = /^(CHUYEN-SO-CU|DONG-BO-SO-CU)/i.test(String(g.id || ''));
       return `<div class="recent-item">
         <div>
           <div><b>${esc(g.ngay)}</b> · ${esc(g.nguoi || 'Không tên')} · ${g.rows.length} dòng</div>
           <div class="small">${esc(codes.slice(0, 8).join(', '))}${codes.length > 8 ? ' +' + (codes.length - 8) : ''}</div>
         </div>
-        <button class="undo" data-id="${esc(g.id)}">Hủy</button>
+        ${legacy ? '<span class="small">dữ liệu chuyển từ sổ cũ</span>' : `<button class="undo" data-id="${esc(g.id)}">Hủy</button>`}
       </div>`;
     }).join('');
-    $('recent').querySelectorAll('.undo').forEach(b => { b.onclick = () => undo(b.dataset.id, b); });
+    $('recent').querySelectorAll('.undo').forEach(b => {
+      const g = latest.find(x => x.id === b.dataset.id);
+      b.onclick = () => undo(b.dataset.id, b, g ? g.rows.length : 0);
+    });
+  }
+
+  // ---------- sơ đồ: chọn mã rồi dựng rows như chế độ gõ tin ----------
+  const axisRange = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+  const fd = s => s ? s.split('-').reverse().join('/') : '';
+
+  function mapState(it) {
+    const sts = STAGES[it.loai];
+    const lastIdx = sts.reduce((m, [k], i) => (it.st[k] && it.st[k].done ? i : m), -1);
+    const workingIdx = sts.findIndex(([k]) => it.st[k] && it.st[k].bd && !it.st[k].done);
+    const doneAll = lastIdx === sts.length - 1;
+    const curIdx = doneAll ? -1 : Math.min(sts.length - 1, Math.max(lastIdx + 1, workingIdx));
+    const started = lastIdx >= 0 || workingIdx >= 0;
+    return { doneAll, cur: doneAll ? null : sts[curIdx], lastIdx, started, bucket: doneAll ? 7 : started ? Math.min(curIdx + 1, 7) : 0 };
+  }
+
+  function mapWarn(it, ct) {
+    if (!it) return '';
+    const s = it.st[ct];
+    if (s && s.done) return 'đã ghi xong' + (s.xong ? ' ngày ' + fd(s.xong) : ' trước đó');
+    if (stageEligible(it, ct)) return '';
+    const idx = stageIdx(it.loai, ct);
+    return idx > 0 && it.buoc < idx ? `chưa xong bước trước (${stageName(it.loai, STAGES[it.loai][idx - 1][0])})` : 'đã qua bước này hoặc bước sau';
+  }
+
+  function mapRows() {
+    const bbnt = $('bbnt').value.trim();
+    return [...mapSel].sort((a, b) => a.localeCompare(b, 'vi', { numeric: true })).map(ma => {
+      const it = ITEMS.find(x => x.ma === ma);
+      return { ma, loai: it ? it.loai : mapLoai, ct: mapCt, tt: mapStatus, bbnt: mapStatus === 'Nghiệm thu' ? bbnt : '', known: true, warn: mapWarn(it, mapCt) };
+    });
+  }
+
+  function refreshMapRows() {
+    parsed = { date: $('ngay').value || TODAY, rows: mapRows(), warnings: [] };
+    renderPreview();
+  }
+
+  function refreshParsed() {
+    if (mode === 'map') refreshMapRows(); else parseNow();
+  }
+
+  function setMode(m) {
+    mode = m;
+    removed.clear(); ttOverride.clear();
+    document.querySelectorAll('#modeTabs button').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
+    $('mapPanel').classList.toggle('hidden', m !== 'map');
+    $('textPanel').classList.toggle('hidden', m !== 'text');
+    refreshParsed();
+    renderDiagram();
+  }
+
+  function persistMap() {
+    try { localStorage.setItem('nhap_map_loai', mapLoai); localStorage.setItem('nhap_map_ct_' + mapLoai, mapCt); } catch (e) {}
+  }
+
+  function setLoai(loai) {
+    if (loai === mapLoai) return;
+    mapLoai = loai;
+    let saved = '';
+    try { saved = localStorage.getItem('nhap_map_ct_' + loai) || ''; } catch (e) {}
+    mapCt = STAGES[loai].some(s => s[0] === saved) ? saved : STAGES[loai][0][0];
+    mapSel.clear(); removed.clear(); ttOverride.clear();
+    persistMap(); renderStageBtns(); afterSelChange();
+  }
+
+  function setCt(ct) {
+    if (ct === mapCt) return;
+    mapCt = ct; ttOverride.clear();
+    persistMap(); renderStageBtns(); afterSelChange();
+  }
+
+  function renderStageBtns() {
+    $('stageBtns').innerHTML = STAGES[mapLoai].map(([k, name]) =>
+      `<button type="button" data-ct="${k}" class="${k === mapCt ? 'on' : ''}">${esc(name)}</button>`).join('');
+    $('stageBtns').querySelectorAll('button').forEach(b => { b.onclick = () => setCt(b.dataset.ct); });
+    document.querySelectorAll('#loaiSeg button').forEach(b => b.classList.toggle('on', b.dataset.loai === mapLoai));
+  }
+
+  function afterSelChange() {
+    $('mapInfo').textContent = '';
+    refreshMapRows();
+    renderDiagram();
+  }
+
+  function selectEligibleRow(row) {
+    ITEMS.forEach(it => {
+      const p = it.loai === 'Cọc' && pilePos(it.ma);
+      if (p && p.row === row && stageEligible(it, mapCt)) mapSel.add(it.ma);
+    });
+    afterSelChange();
+  }
+
+  function selectEligibleAxis(num) {
+    ITEMS.forEach(it => {
+      const p = it.loai === 'Cọc' && pilePos(it.ma);
+      if (p && p.num === num && stageEligible(it, mapCt)) mapSel.add(it.ma);
+    });
+    afterSelChange();
+  }
+
+  function toggleSel(ma) {
+    if (mapSel.has(ma)) mapSel.delete(ma); else mapSel.add(ma);
+    afterSelChange();
+  }
+
+  function confirmAddPile(ma) {
+    if (!confirm('Thêm cọc phát sinh ' + ma + '?')) return;
+    mapSel.add(ma); afterSelChange();
+  }
+
+  function infoText(it) {
+    const s = mapState(it);
+    const cs = s.cur ? it.st[s.cur[0]] : null;
+    const bbs = Object.keys(it.st).filter(k => it.st[k].bbnt).map(k => stageName(it.loai, k) + ': ' + it.st[k].bbnt);
+    return it.ma + ' · ' + it.loai + (it.nhom ? ' · ' + it.nhom : '') + (it.t ? ' · t=' + it.t + ' cm' : '')
+      + ' · ' + (s.doneAll ? 'Hoàn thành' : s.started ? 'Hiện tại: ' + stageName(it.loai, s.cur[0]) : 'Chưa thi công')
+      + (cs && cs.bd ? ' · BĐ ' + fd(cs.bd) : '') + (cs && cs.xong ? ' · xong ' + fd(cs.xong) : '')
+      + (it.lastDate ? ' · cập nhật ' + fd(it.lastDate) : '') + (bbs.length ? ' · BBNT ' + bbs.join('; ') : '');
+  }
+
+  function showMapInfo(ma) {
+    const it = ITEMS.find(x => x.ma === ma);
+    $('mapInfo').textContent = it ? infoText(it) : ma + ': chưa có trong danh mục — chạm để thêm cọc phát sinh.';
+  }
+
+  const svgCheck = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#ea580c" stroke="#fff" stroke-width="2"/>`
+    + `<text x="${x}" y="${y + r * 0.36}" text-anchor="middle" fill="#fff" font-size="${Math.round(r * 1.2)}" font-weight="700">✓</text>`;
+
+  function svgNode(it, x, y, w, h) {
+    const st = mapState(it), sel = mapSel.has(it.ma);
+    const dim = mapLoai === 'Cọc' && !stageEligible(it, mapCt);
+    const op = dim && !sel ? 0.35 : 1;
+    const tc = st.bucket <= 2 ? '#1f2937' : '#fff';
+    const attrs = mapLoai === 'Cọc' ? ` data-ma="${esc(it.ma)}"` : '';
+    return `<g data-info="${esc(it.ma)}"${attrs} class="node" opacity="${op}">`
+      + `<title>${esc(infoText(it))}</title>`
+      + `<rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="5" fill="${PAL[st.bucket]}" stroke="${sel ? '#ea580c' : '#0f4c81'}" stroke-width="${sel ? (h > 30 ? 5 : 4) : 2}"/>`
+      + `<text x="${x}" y="${y + (h > 30 ? 5 : 4)}" text-anchor="middle" fill="${tc}" font-size="${h > 30 ? 11 : 10}" font-weight="700">${esc(it.ma)}</text>`
+      + (sel ? svgCheck(x + w / 2 - 2, y - h / 2 + 2, h > 30 ? 9 : 7) : '') + `</g>`;
+  }
+
+  function svgMiss(ma, x, y, big) {
+    const active = mapLoai === 'Cọc', sel = mapSel.has(ma);
+    const attrs = active ? ` data-ma="${esc(ma)}" data-miss="1"` : '';
+    if (sel) {
+      const w = big ? 50 : 30, h = big ? 44 : 22;
+      return `<g data-info="${esc(ma)}"${attrs} class="miss">`
+        + `<title>${esc(ma)} – chưa có trong danh mục</title>`
+        + `<rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="5" fill="${PAL[1]}" stroke="#ea580c" stroke-width="${big ? 5 : 4}"/>`
+        + `<text x="${x}" y="${y + (big ? 5 : 4)}" text-anchor="middle" fill="#1f2937" font-size="${big ? 11 : 10}" font-weight="700">${esc(ma)}</text>`
+        + svgCheck(x + w / 2 - 2, y - h / 2 + 2, big ? 9 : 7) + `</g>`;
+    }
+    const r = big ? 9 : 5;
+    return `<g data-info="${esc(ma)}"${attrs} class="miss">`
+      + `<title>${esc(ma)} – chưa có trong danh mục</title>`
+      + `<circle cx="${x}" cy="${y}" r="${r}" fill="#cbd5e1" opacity=".6"${active ? ' stroke="#94a3b8" stroke-dasharray="2 2"' : ''}/>`
+      + (big && active ? `<circle cx="${x}" cy="${y}" r="24" fill="transparent"/>` : '') + `</g>`;
+  }
+
+  function svgBeam(it, p1, p2) {
+    const st = mapState(it), sel = mapSel.has(it.ma), active = mapLoai === 'Dầm';
+    const dim = active && !stageEligible(it, mapCt);
+    const op = active ? (dim && !sel ? .35 : 1) : .28, col = sel ? '#ea580c' : PAL[st.bucket], w = sel ? 10 : active ? 8 : 6;
+    const mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
+    const line = (c, sw, extra = '') => `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="${c}" stroke-width="${sw}" stroke-linecap="round" opacity="${op}"${extra}/>`;
+    return `<g data-info="${esc(it.ma)}"${active ? ` data-ma="${esc(it.ma)}"` : ''}${active ? '' : ' pointer-events="none"'} class="beam">`
+      + `<title>${esc(infoText(it))}</title>`
+      + (sel ? line('#ffffff', w + 7) : '') + line(col, w)
+      + (active ? line('transparent', 24, ' pointer-events="stroke"') : '')
+      + (sel ? svgCheck(mx, my, 9) : '') + `</g>`;
+  }
+
+  function renderDiagram() {
+    if (mode !== 'map') return;
+    const box = $('diagram');
+    const wide = window.matchMedia('(min-width:768px)').matches;
+    const piles = new Map();
+    ITEMS.forEach(it => { if (it.loai !== 'Cọc') return; const p = pilePos(it.ma); if (p) piles.set(p.row + p.num, it); });
+    const beams = ITEMS.filter(it => it.loai === 'Dầm').map(it => ({ it, p: beamPos(it.ma) })).filter(b => b.p);
+    let s = '';
+
+    if (wide) {
+      const x0 = 54, dx = 36, rowH = 36, w = 30, h = 22, head = 22, axisH = 22;
+      const W = x0 + 23 * dx + 22;
+      const blocks = [
+        { title: 'CẦU CHÍNH – trục 49 đến 72', rows: MAP_MAIN_ROWS, axes: axisRange(49, 72), step: dx },
+        { title: 'CẦU CHÍNH – trục 73 đến 96', rows: MAP_MAIN_ROWS, axes: axisRange(73, 96), step: dx },
+        { title: 'BUNKE – trục 152 đến 158', rows: MAP_BUNKE_ROWS, axes: MAP_BUNKE_AXES, step: 60 },
+      ];
+      const bh = head + 5 * rowH + axisH;
+      const H = 10 + blocks.length * bh + (blocks.length - 1) * 10;
+      const coords = new Map();
+      s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="11">`;
+      blocks.forEach((b, bi) => {
+        const top = 10 + bi * (bh + 10);
+        const right = x0 + (b.axes.length - 1) * b.step + 26;
+        s += `<text x="${x0}" y="${top + 15}" font-weight="700" fill="#0f4c81" font-size="13">${b.title}</text>`;
+        b.rows.forEach((row, i) => {
+          const y = top + head + (i + 0.5) * rowH;
+          s += `<line x1="${x0 - 14}" x2="${right}" y1="${y}" y2="${y}" stroke="#e5e7eb" stroke-width="2"/>`;
+          s += `<text x="${x0 - 20}" y="${y + 4}" text-anchor="end" fill="#334155" font-weight="700" class="lbl" data-row="${row}">${row}</text>`;
+        });
+        b.axes.forEach((a, j) => {
+          const x = x0 + j * b.step;
+          if ((a - b.axes[0]) % 3 === 0) s += `<line x1="${x}" x2="${x}" y1="${top + head - 6}" y2="${top + head + 5 * rowH + 2}" stroke="#eef2f7"/>`;
+          s += `<text x="${x}" y="${top + head + 5 * rowH + 17}" text-anchor="middle" fill="#94a3b8" font-size="10" class="lbl" data-axis="${a}">${a}</text>`;
+          b.rows.forEach((row, i) => {
+            const y = top + head + (i + 0.5) * rowH;
+            coords.set(row + '|' + a, { x, y });
+            const it = piles.get(row + a);
+            s += it ? svgNode(it, x, y, w, h) : svgMiss(row + a, x, y, false);
+          });
+        });
+      });
+      beams.forEach(({ it, p }) => {
+        const a = coords.get(p.r1 + '|' + p.c1), b = coords.get(p.r2 + '|' + p.c2);
+        if (a && b) s += svgBeam(it, a, b);
+      });
+      box.innerHTML = s + '</svg>';
+      return;
+    }
+
+    const seg = mapSeg;
+    const axes = seg === 2 ? MAP_BUNKE_AXES : axisRange(seg === 0 ? 49 : 73, seg === 0 ? 72 : 96);
+    const rows = seg === 2 ? MAP_BUNKE_ROWS : MAP_MAIN_ROWS;
+    const labelW = 42, cell = 56, head = 30, pad = 6;
+    const W = labelW + rows.length * cell + pad * 2;
+    const H = head + axes.length * cell + pad;
+    const coords = new Map();
+    s = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="11">`;
+    rows.forEach((row, j) => {
+      const x = labelW + pad + (j + 0.5) * cell;
+      s += `<text x="${x}" y="20" text-anchor="middle" fill="#334155" font-weight="700" font-size="13" class="lbl" data-row="${row}">${row}</text>`;
+    });
+    axes.forEach((a, i) => {
+      const y = head + (i + 0.5) * cell;
+      s += `<text x="${labelW - 8}" y="${y + 5}" text-anchor="end" fill="#94a3b8" font-size="12" class="lbl" data-axis="${a}">${a}</text>`;
+      rows.forEach((row, j) => {
+        const x = labelW + pad + (j + 0.5) * cell;
+        coords.set(row + '|' + a, { x, y });
+        const it = piles.get(row + a);
+        s += it ? svgNode(it, x, y, 50, 44) : svgMiss(row + a, x, y, true);
+      });
+    });
+    beams.forEach(({ it, p }) => {
+      const a = coords.get(p.r1 + '|' + p.c1), b = coords.get(p.r2 + '|' + p.c2);
+      if (a && b) s += svgBeam(it, a, b);
+    });
+    box.innerHTML = s + '</svg>';
+  }
+
+  let suppressClick = false, pressTimer = null;
+  function onDiagramClick(e) {
+    const lbl = e.target.closest('[data-row],[data-axis]');
+    if (lbl) {
+      if (mapLoai !== 'Cọc') return;
+      if (lbl.dataset.row) selectEligibleRow(lbl.dataset.row); else selectEligibleAxis(+lbl.dataset.axis);
+      return;
+    }
+    const g = e.target.closest('[data-ma]');
+    if (!g) return;
+    const ma = g.dataset.ma;
+    if (mapLoai === 'Dầm') {
+      if (ITEMS.some(it => it.ma === ma && it.loai === 'Dầm')) toggleSel(ma);
+      return;
+    }
+    if (g.dataset.miss) {
+      if (mapSel.has(ma)) toggleSel(ma); else confirmAddPile(ma);
+      return;
+    }
+    toggleSel(ma);
+  }
+
+  function bindDiagram() {
+    const box = $('diagram');
+    box.addEventListener('click', e => {
+      if (suppressClick) { suppressClick = false; return; }
+      onDiagramClick(e);
+    });
+    box.addEventListener('pointerdown', e => {
+      const g = e.target.closest('[data-info]');
+      if (!g) return;
+      const ma = g.dataset.info;
+      clearTimeout(pressTimer);
+      pressTimer = setTimeout(() => {
+        showMapInfo(ma);
+        suppressClick = true;
+        setTimeout(() => { suppressClick = false; }, 400);
+      }, 500);
+    });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => box.addEventListener(ev, () => clearTimeout(pressTimer)));
+    window.addEventListener('resize', () => { clearTimeout(bindDiagram.rz); bindDiagram.rz = setTimeout(renderDiagram, 150); });
   }
 
   // ---------- đọc tin + xem trước ----------
@@ -235,6 +605,8 @@ footer a{color:var(--brand)}
     const btn = $('save');
     btn.textContent = n ? `Lưu ${n} dòng` : 'Lưu';
     btn.disabled = saving || n === 0 || !ITEMS.length || !API;
+    $('selInfo').classList.toggle('hidden', mode !== 'map');
+    $('selInfo').textContent = `Đã chọn ${n} · Lưu ${n} dòng`;
   }
 
   function renderPreview() {
@@ -284,7 +656,16 @@ footer a{color:var(--brand)}
     if (removed.size) html += `<button type="button" class="restore" id="restore">Khôi phục ${removed.size} mã đã bỏ</button>`;
 
     box.innerHTML = html;
-    box.querySelectorAll('.chip').forEach(b => { b.onclick = () => { removed.add(b.dataset.key); renderPreview(); }; });
+    box.querySelectorAll('.chip').forEach(b => {
+      b.onclick = () => {
+        if (mode === 'map') {
+          mapSel.delete(b.dataset.key.slice(0, b.dataset.key.lastIndexOf('|')));
+          refreshMapRows(); renderDiagram();
+        } else {
+          removed.add(b.dataset.key); renderPreview();
+        }
+      };
+    });
     box.querySelectorAll('.seg button').forEach(b => {
       b.onclick = () => { ttOverride.set(b.dataset.g, b.dataset.tt); renderPreview(); };
     });
@@ -312,13 +693,14 @@ footer a{color:var(--brand)}
   function resetForm() {
     $('msg').value = '';
     $('ngay').value = TODAY;
+    mapSel.clear();
     parsed = { date: TODAY, rows: [], warnings: [] };
     ttOverride.clear(); removed.clear(); confirmed.clear();
-    renderPreview();
+    renderPreview(); renderDiagram();
   }
 
   async function save() {
-    parseNow();
+    refreshParsed();
     const rows = currentRows();
     if (!rows.length) return;
     if (!API) return say('Chưa có Link Apps Script trong Cấu hình — cần deploy Apps Script trước.', 'err');
@@ -381,9 +763,12 @@ footer a{color:var(--brand)}
     if (rejected) say(`${rejected} lần chờ bị máy chủ từ chối, cần nhập lại.`, 'err');
   }
 
-  async function undo(id, btn) {
+  async function undo(id, btn, n) {
     if (!API) return say('Chưa có Link Apps Script trong Cấu hình — cần deploy Apps Script trước.', 'err');
-    if (!confirm('Hủy lần nhập này? Các dòng sẽ được đánh dấu Đã hủy.')) return;
+    const msg = n > 30
+      ? `Hủy lần nhập ${n} dòng? Các dòng sẽ được đánh dấu Đã hủy.`
+      : 'Hủy lần nhập này? Các dòng sẽ được đánh dấu Đã hủy.';
+    if (!confirm(msg)) return;
     btn.disabled = true; btn.textContent = 'Đang hủy…';
     try {
       const data = await postReq({ action: 'undo', id });
@@ -411,8 +796,31 @@ footer a{color:var(--brand)}
       parseNow();
     }, 200);
   });
-  $('ngay').addEventListener('change', parseNow);
+  $('ngay').addEventListener('change', refreshParsed);
   $('save').addEventListener('click', save);
+
+  $('modeTabs').querySelectorAll('button').forEach(b => { b.onclick = () => setMode(b.dataset.mode); });
+  $('loaiSeg').querySelectorAll('button').forEach(b => { b.onclick = () => setLoai(b.dataset.loai); });
+  $('statusSeg').querySelectorAll('button').forEach(b => {
+    b.onclick = () => {
+      mapStatus = b.dataset.tt;
+      $('statusSeg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+      $('bbntField').classList.toggle('hidden', mapStatus !== 'Nghiệm thu');
+      ttOverride.clear();
+      if (mode === 'map') refreshMapRows();
+    };
+  });
+  $('segTabs').querySelectorAll('button').forEach(b => {
+    b.onclick = () => {
+      mapSeg = +b.dataset.seg;
+      $('segTabs').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+      renderDiagram();
+    };
+  });
+  $('bbnt').addEventListener('input', () => { if (mode === 'map' && mapStatus === 'Nghiệm thu') refreshMapRows(); });
+  $('clearSel').onclick = () => { mapSel.clear(); removed.clear(); ttOverride.clear(); afterSelChange(); };
+  bindDiagram();
+  renderStageBtns();
   window.addEventListener('online', () => { say('Có mạng lại, đang gửi hàng chờ…', 'warn'); reloadData().then(flushQueue); });
   renderQueue();
   reloadData(true).then(flushQueue);
