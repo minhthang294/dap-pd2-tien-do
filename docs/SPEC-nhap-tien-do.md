@@ -62,3 +62,15 @@ doPost: LockService; kiểm tra đầu vào (tt hợp lệ, ct thuộc STAGES[lo
 - Bảng chi tiết có lọc (mã, loại, khu vực, nhóm, công tác hiện tại).
 - Không đọc được sheet → `data/snapshot.json` (cùng dạng loadAll) + badge cảnh báo.
 - Hạn hoàn thành (31/12) chưa làm, để sau.
+
+## Chế độ Sơ đồ trong `nhap.html` (tab mặc định; tab còn lại là "Gõ tin")
+Dùng chung xem trước / Lưu / hàng đợi / Hủy với chế độ Gõ tin; không sửa Apps Script.
+1. Chọn **công tác trước** (nút lớn theo STAGES; nút gạt Cọc / Dầm). Nhớ công tác lần trước (localStorage).
+2. Điện thoại (màn hình hẹp, vd < 768px): sơ đồ **xoay dọc**: trục chạy từ trên xuống, hàng thành cột (F–K; Bunke A–E). Tab đoạn: Trục 49–72 | 73–96 | Bunke. Ô ≥ 44px để bấm ngón cái.
+   Máy tính (màn hình rộng): sơ đồ **dàn ngang** như dashboard (trục ngang, hàng F–K từ trên xuống), hiện đủ các đoạn không cần tab; cùng cách chọn và màu.
+   Màu = công tác hiện tại (cùng thang với dashboard). Mã đủ điều kiện (bước trước đã xong, bước này chưa xong) sáng; còn lại mờ nhưng vẫn chọn được, kèm cảnh báo vàng.
+3. Chạm để chọn/bỏ (nhiều mã). Chạm tên hàng / số trục để chọn cả dãy (chỉ mã đủ điều kiện). Nút "Bỏ chọn hết". Nhấn giữ một mã → xem bước hiện tại, ngày, BBNT.
+4. Dầm vẽ là thanh nối giữa 2 vị trí cọc (F-66-67: hàng F, trục 66–67; A-B-153: trục 153, hàng A–B); chỉ chạm được khi gạt sang Dầm.
+5. Vị trí trục×hàng chưa có trong danh mục vẽ chấm mờ; chạm → hỏi xác nhận "Thêm cọc phát sinh <mã>?" → đi vào newItems như chế độ Gõ tin.
+6. Ngày (mặc định hôm nay), trạng thái: Đang làm (Bắt đầu) / Xong / Nghiệm thu (+ ô Số BBNT dùng chung cho cả nhóm).
+7. Thanh dưới cố định: "Đã chọn N · Lưu N dòng".
